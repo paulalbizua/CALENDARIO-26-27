@@ -308,8 +308,8 @@ function postPhase(w){
   return 'agosto';
 }
 const PHASE_NAME = {
-  antes:'Antes de empezar', bloque1:'Bloque 1 · Arranque', bloque2:'Bloque 2 · Específico de esquí',
-  navidad:'Navidad · Mantener', afinado:'Afinado', esqui:'Semana de esquí', post:'Después del esquí',
+  antes:'Antes de empezar', bloque1:'Bloque 1 · Arranque', bloque2:'Recaída y reentrada',
+  navidad:'Semana de carga', afinado:'Afinado', esqui:'Semana de esquí', post:'Después del esquí',
   vuelta:'Vuelta de Cervinia', reinicio:'Reinicio · Enero', bloque3:'Bloque 3 · Fuerza base',
   semanasanta:'Semana Santa · Descarga', bloque4:'Bloque 4 · Volumen y composición',
   bloque5:'Bloque 5 · Verano híbrido', agosto:'Agosto · Mantener'
@@ -346,9 +346,9 @@ function loadFor(date){
 const ISO = [
   [4,'3 × 30 s','Empieza el miércoles 9, con el gimnasio C'],
   [5,'3 × 30 s','60 s de descanso entre series. Vuelves de tres semanas parado'],
-  [6,'3 × 45 s','60 s'],
-  [7,'2 × 60 s + 1 × 45 s','75 s'],
-  [8,'1 × 60 s suave','Afinado: nada que deje agujetas']
+  [6,'3 × 30 s','60 s de descanso. Vuelves de la recaída de la costilla'],
+  [7,'3 × 45 s','60 s'],
+  [8,'2 × 45 s suave','Afinado: nada que deje agujetas']
 ];
 function isoFor(date){
   const w=weekNum(date);
@@ -642,6 +642,16 @@ const GYM = {
     ['14:58','Cuello isométrico','2 × 30 s'],
     ['15:03','Movilidad de cadera y tobillo','6 min']],
     foot:'RPE 7 como techo, nada al fallo. Las piernas vienen del miércoles.'},
+  E:{name:'Gimnasio E', what:'Circuito de esquí', end:'15:09', day:'viernes', rows:[
+    ['14:20','Calentamiento estándar','8 min'],
+    ['14:28','Circuito, 3-4 vueltas con 90 s entre vueltas','unos 28 min'],
+    ['','Sentadilla goblet rápida','12'],
+    ['','Saltos laterales sobre una línea o banco bajo','30 s'],
+    ['','Sentadilla isométrica en pared','45-60 s'],
+    ['','Zancada caminando','10 por pierna'],
+    ['','Bici estática fuerte','1 min'],
+    ['14:57','Jalón al pecho + face pull','2 × 10 + 2 × 15, 45 s']],
+    foot:'Resistencia de cuádriceps y plano lateral: lo que se nota el tercer día en pista. Sin burpees.'},
 
   /* ---------- Bloque 3 · Fuerza base (25 ene – 21 mar) ---------- */
   A3:{name:'Gimnasio A', what:'Fuerza de pierna', end:'15:09', day:'lunes', rows:[
@@ -735,9 +745,9 @@ const GYM = {
 };
 const GYM_MOD = {
   bloque1:'',
-  bloque2:'Bloque específico: cargas normales, entran los saltos laterales el miércoles y el isométrico pasa a 45 segundos.',
-  navidad:'Navidad: sesión completa de lunes a miércoles. El jueves 24 y el viernes 25 son libres.',
-  afinado:'Afinado: mitad de series y nada al fallo. Ninguna sesión debe dejarte agujetas antes de Cervinia.',
+  bloque2:'',
+  navidad:'',
+  afinado:'',
   vuelta:'',
   reinicio:'Reinicio: tres series por ejercicio y cargas al 70 %. Dos semanas para volver, no para recuperar lo perdido en Cervinia.',
   bloque3:'',
@@ -832,12 +842,17 @@ const HYROX_DIAS=[1,3];   // martes y jueves
 function hyroxOn(date){
   if(date<HYROX_FROM) return false;
   const ph=phaseOf(date);
-  if(ph==='esqui'||ph==='afinado') return false;
+  if(ph==='esqui') return false;
+  if(date<=REENTRADA_HASTA && date>=RECAIDA_FROM) return false;   // recaída de la costilla: sin clases hasta el martes 22
+  if(ph==='afinado') return date==='2026-12-29';                   // solo la del martes 29, suave
   if(ph==='navidad') return dow(date)===1;   // en Navidad solo la del martes 22
   return HYROX_DIAS.includes(dow(date));
 }
 function hyroxFor(date){
   const d=diffDays(date,HYROX_RACE);          // días que faltan para la carrera
+  if(date>='2026-12-22' && date<='2026-12-31') return {fase:'Vuelta tras la costilla',
+    main:'A medio ritmo. Si la costilla protesta, sustituye remo, ski erg, burpees y wall balls por bici o trineo.',
+    foco:'Volver a la sala sin recaer. Nada de buscar marcas a dos semanas de Cervinia.'};
   if(date<='2026-12-31') return {fase:'Toma de contacto',
     main:'Ve a la mitad del ritmo de la sala. Con la dieta en marcha no vas a poder seguirles, y no es el objetivo.',
     foco:'Aprender las ocho estaciones y la técnica del trineo. Nada de buscar marcas.'};
@@ -858,6 +873,27 @@ function hyroxFor(date){
 /* Golpe en la costilla del 19/11/2026. Sin dolor el 3/12/2026: desde el día 4 se puede hacer todo. */
 const COSTILLA_HASTA='2026-12-03';
 function costilla(date){ return date<=COSTILLA_HASTA; }
+/* Recaída: la costilla siguió dando guerra y vuelve al gimnasio el miércoles 16/12/2026. */
+const RECAIDA_FROM='2026-12-14', RECAIDA_HASTA='2026-12-15', REENTRADA_HASTA='2026-12-18';
+function recaida(date){ return date>=RECAIDA_FROM && date<=RECAIDA_HASTA; }
+const COSTILLA_MOD='Costilla: esta semana fuera remo con barra, ski erg, burpees y wall balls, y nada de aguantar la respiración apretando. Si un ejercicio duele más de 3 sobre 10, o duele al respirar hondo, quítalo ese día.';
+/* Hasta Cervinia: pesas de lunes a viernes (rehecho el 16/12/2026). El viernes, gimnasio E. */
+const CERV_WEEKS=['2026-12-14','2026-12-21','2026-12-28'];
+const CERV = {
+  '2026-12-16':{k:'C', e:'Al 60 %', m:['Vuelta al gimnasio tras la recaída: 2 series por ejercicio al 60 % y nada al fallo. El peso muerto, ligero y con técnica limpia.', COSTILLA_MOD]},
+  '2026-12-17':{k:'D', e:'Al 60 %', m:['Reentrada: 2 series por ejercicio. Hoy no vas a Hyrox.', COSTILLA_MOD]},
+  '2026-12-18':{k:'E', e:'3 vueltas suaves', m:['Reentrada: 3 vueltas a ritmo cómodo. Sustituye a la natación hasta Cervinia.', COSTILLA_MOD]},
+  '2026-12-21':{k:'A', e:'Cargas normales', m:['Semana de carga: cargas normales. Es la semana que más se nota en pista.']},
+  '2026-12-22':{k:'B', e:'Cargas normales', m:['Press de banca ligero al principio: es el que más tira de la costilla.']},
+  '2026-12-23':{k:'C', e:'Cargas normales', m:['Antes del peso muerto: saltos laterales 3 × 6 por lado, aterrizando y estabilizando 1 s. Si no aterrizas estable, acorta el salto.']},
+  '2026-12-24':{k:'D', e:'Corta u opcional', opt:true, m:['Nochebuena: versión corta de 30 min (la mitad de los ejercicios) o libre. No pasa nada si no vas.']},
+  '2026-12-28':{k:'A', e:'Último día duro', m:['El último día duro de pierna antes de Cervinia. Cargas normales, nada al fallo.']},
+  '2026-12-29':{k:'B', e:'Mitad de series', m:['Afinado: mitad de series.']},
+  '2026-12-30':{k:'E', e:'2 vueltas', m:['Afinado: 2 vueltas y sin apurar. Ninguna sesión debe dejarte agujetas.']},
+  '2026-12-31':{k:'D', e:'Ligero', m:['Afinado: mitad de series y los 6 minutos de movilidad. Mañana empieza el viaje.']}
+};
+/* Boda, sábado 29 de mayo de 2027: objetivo 95 kg y la mejor forma de su vida. */
+const BODA='2027-05-29', BODA_WEEK='2027-05-24';
 
 /* Freno de intensidad.
    El reconocimiento del 9/11/2026 encontró un bloqueo incompleto de rama derecha en el ECG
@@ -996,7 +1032,12 @@ function buildWeek(mon,state){
   const gymPlan={}; const lost=[];
   const LIGHT=['afinado','semanasanta','agosto'];   // semanas de solo dos sesiones
   const twoDays=[0,2];       // lunes y miércoles
+  const cervWeek=CERV_WEEKS.includes(mon);
+  if(cervWeek){
+    for(const d of dates){ const c=CERV[d]; if(c && active(d) && !blocked(d) && !isSki(d)) gymPlan[d]={k:c.k, cerv:c}; }
+  }
   for(let i=0;i<4;i++){
+    if(cervWeek) break;
     const d=dates[i]; if(!active(d) || isSki(d)) continue;
     const ph=phaseOf(d);
     if(LIGHT.includes(ph) && !twoDays.includes(i)) continue;
@@ -1007,7 +1048,7 @@ function buildWeek(mon,state){
   const PRIO=['C','A','B'];
   lost.sort((a,b)=>PRIO.indexOf(a[0])-PRIO.indexOf(b[0]));
   const thu=dates[3], fri=dates[4];
-  if(gymPlan[thu] && lost.length && !LIGHT.includes(phase)){
+  if(gymPlan[thu] && lost.length && !LIGHT.includes(phase) && !cervWeek){
     const pick=lost.shift();
     gymPlan[thu]={k:pick, rec:'Recuperada del '+GYM[pick].day+'. Sustituye al gimnasio D.'};
   }
@@ -1027,9 +1068,17 @@ function buildWeek(mon,state){
     if(ld) mods.unshift('Básico de la semana: '+ld.main+'. '+ld.note);
     if(mondayOf(d)==='2026-12-07') mods.unshift('Primera semana tras el parón: cargas al 70 % de las que movías antes de la costilla y una serie menos por ejercicio. Nada al fallo. Si al respirar hondo o al girar el tronco vuelve el dolor, para.');
     if(gymPlan[d].rec) mods.unshift(gymPlan[d].rec);
-    let emph = rm ? (rm==='enfermo'?'Al 60-70 %':'Una serie menos') : (ph==='afinado'?'Afinado':(mondayOf(d)==='2026-12-07'?'Al 70 %':((ld&&ld.deload)?'Descarga':(ld?ld.main:''))));
+    if(mon===BODA_WEEK) mods.unshift('Semana de la boda: mitad de series y nada al fallo. Llegas al sábado fresco, no cansado.');
+    const cv=gymPlan[d].cerv;
+    if(cv){
+      const iso2 = (kk==='C'||kk==='E') ? isoFor(d) : null;
+      push(d,{id:'gym', cat:'gym', t:'14:20', title:g.name, sub:g.what+'. Hasta las '+g.end+'.', emph:cv.e, count:!cv.opt,
+        detail:{type:'gym', k:kk, mods:cv.m.slice(), iso:iso2}});
+      continue;
+    }
+    let emph = mon===BODA_WEEK ? 'Mitad de series' : rm ? (rm==='enfermo'?'Al 60-70 %':'Una serie menos') : (ph==='afinado'?'Afinado':(mondayOf(d)==='2026-12-07'?'Al 70 %':((ld&&ld.deload)?'Descarga':(ld?ld.main:''))));
     const iso = kk==='C' ? isoFor(d) : null;
-    if(kk==='C' && ph==='bloque2') mods.push('Antes del peso muerto: saltos laterales 3 × 6 por lado, aterrizando y estabilizando 1 s. Si no aterrizas estable, acorta el salto.');
+    if(false) mods.push('Antes del peso muerto: saltos laterales 3 × 6 por lado, aterrizando y estabilizando 1 s. Si no aterrizas estable, acorta el salto.');
     push(d,{id:'gym', cat:'gym', t:'14:20', title:g.name, sub:g.what+'. Hasta las '+g.end+'.', emph,
       detail:{type:'gym', k:kk, mods, iso}});
   }
@@ -1038,7 +1087,7 @@ function buildWeek(mon,state){
   for(const i of [0,1,3]){
     const d=dates[i]; if(!active(d)) continue;
     const ph=phaseOf(d);
-    if(ph==='afinado' || ph==='esqui') continue;
+    if((ph==='afinado' && d!=='2026-12-29') || ph==='esqui') continue;
     const tr=trip[d];
     if(tr) continue;
     if(hyroxOn(d)){
@@ -1065,7 +1114,7 @@ function buildWeek(mon,state){
   /* --- Días de la fase de afinado sin gimnasio --- */
   for(const i of [1,3]){
     const d=dates[i]; if(!active(d) || isSki(d) || blocked(d)) continue;
-    if(phaseOf(d)!=='afinado') continue;
+    if(phaseOf(d)!=='afinado' || cervWeek) continue;
     if(i===1) push(d,{id:'z2', cat:'z2', t:'18:00', title:'Zona 2, 30 min + movilidad', sub:'Muy suave. Mover sin cansar.', detail:{type:'z2', extra:''}});
     else push(d,{id:'rest', cat:'check', t:'', title:'Descanso', sub:'Mañana empieza el esquí.', count:false, detail:{type:'text', html:'<p>Prepara la maleta y duerme. No existe la última sesión que te pone más en forma.</p>'}});
   }
@@ -1094,6 +1143,12 @@ function buildWeek(mon,state){
         '<p class="hint">Mañana domingo, paseo y nada más.</p>'}});
       if(ph!=='navidad') push(sat,{id:'evento', cat:'trip', t:'', title:'¿Hay evento hoy?', sub:'Si lo hay, pon el número de copas antes de salir.', count:false, detail:{type:'evento'}});
     }
+    else if(sat===BODA){
+      push(sat,{id:'boda', cat:'trip', t:'', title:'Boda', sub:'Hoy no se entrena. Objetivo cumplido: 95 kg.', count:false, detail:{type:'text', html:
+        '<p><b>Hoy no se entrena:</b> el trabajo está hecho.</p>'+
+        '<p>Desayuna normal, bebe agua durante todo el día y alterna cada copa con un vaso de agua.</p>'+
+        '<p class="hint">Mañana, paseo y nada más. El lunes vuelve la rutina.</p>'}});
+    }
     else if(exd===sat){
       push(sat,{id:'exam', cat:'eng', t:'', title:'Examen C1 Advanced', sub:'Hoy no se entrena nada.', count:false,
         detail:{type:'text', html:'<p>Desayuna como un día normal de entreno, nada raro. Llega con tiempo y con el DNI.</p><p>Son cuatro horas y media: lleva agua y una pieza de fruta para el descanso.</p><p class="hint">Mañana vuelve la rutina. Hoy no.</p>'}});
@@ -1109,6 +1164,7 @@ function buildWeek(mon,state){
   if(active(sun) && !blocked(sun) && !isSki(sun)){
     const ph=phaseOf(sun);
     if(ph==='afinado') push(sun,{id:'z2opt', cat:'z2', t:'11:00', title:'Paseo largo, 45 min', sub:'Opcional. Recuperación activa, sin intensidad.', count:false, detail:{type:'monte'}});
+    else if(sun===addDays(BODA,1)) push(sun,{id:'z2opt', cat:'mob', t:'12:00', title:'Paseo, 45 min', sub:'Ayer fue la boda. Hoy solo andar.', count:false, detail:{type:'paseo', p:{dur:'45 min', sub:'Suave. Recuperación activa.'}}});
     else if(sun===addDays(HYROX_RACE,1)) push(sun,{id:'z2opt', cat:'mob', t:'12:00', title:'Paseo largo, 45 min', sub:'Ayer corriste Hyrox. Hoy solo andar.', count:false, detail:{type:'paseo', p:{dur:'45 min', sub:'Suave. Recuperación activa del día después.'}}});
     else { const r=runFor(sun); push(sun,{id:'run', cat:'speed', t:'11:00', title:r.label+r.total, sub:(r.opt?'Opcional estas dos primeras semanas. ':'')+r.main+'.', count:!r.opt, detail:{type:'run', r}}); }
   }
@@ -1766,15 +1822,16 @@ function viewViajes(){
 const PHASES_LIST = [
   ['Parón · costilla','9 nov – 3 dic','2026-11-09','2026-12-03','Golpe en la costilla y dieta sin empezar. No cuenta: el plan arranca de cero el 4 de diciembre.','—'],
   ['Bloque 1 · Arranque','4 – 13 dic','2026-12-04','2026-12-13','Natación, monte y cinta el primer fin de semana; las cuatro sesiones al 70 % la semana del 7. Arrancan la dieta del médico (día 4) y las clases de Hyrox (día 8).','110 kg'],
-  ['Bloque 2 · Específico','14 – 20 dic','2026-12-14','2026-12-20','Cargas normales y entran los saltos laterales del miércoles. Hyrox martes y jueves.','108 kg'],
-  ['Navidad','21 – 27 dic','2026-12-21','2026-12-27','Gimnasio lunes, martes y miércoles y Hyrox el martes. El 24 y el 25, libres. La dieta del médico sigue.','107 kg'],
-  ['Afinado','28 – 31 dic','2026-12-28','2026-12-31','Mitad de series. Ninguna sesión debe dejarte agujetas. La dieta acaba el 31.','106-107 kg'],
+  ['Recaída y reentrada','14 – 20 dic','2026-12-14','2026-12-20','La costilla vuelve a dar guerra el 14 y el 15. Del 16 al 18, pesas al 60 % (C, D y el nuevo E del viernes). Sin Hyrox hasta el 22.','108 kg'],
+  ['Semana de carga','21 – 27 dic','2026-12-21','2026-12-27','Pesas de lunes a miércoles con cargas normales, D corto u opcional el 24 y libre el 25. Hyrox suave el martes. La dieta del médico sigue.','107 kg'],
+  ['Afinado','28 – 31 dic','2026-12-28','2026-12-31','A el lunes (último día duro), B el martes con mitad de series, E el miércoles y D ligero el jueves. La dieta acaba el 31.','106-107 kg'],
   ['Cervinia','1 – 7 ene','2027-01-01','2027-01-07','Seis días de esquí. Calentar antes de la primera bajada y proteína en la primera hora al bajar.','—'],
   ['Vuelta y reinicio','8 – 24 ene','2027-01-08','2027-01-24','Vuelven las clases de Hyrox y la natación. Cuatro semanas hasta la carrera: es el bloque específico.','105 kg'],
-  ['Bloque 3 · Fuerza base','25 ene – 21 mar','2027-01-25','2027-03-21','Hyrox hecho. Vuelve la estructura de fondo: fuerza, cinta, bici, piscina y monte. La carrera llega a 25 min continuos.','101 kg'],
+  ['Bloque 3 · Fuerza base','25 ene – 21 mar','2027-01-25','2027-03-21','Hyrox hecho. Vuelve la estructura de fondo: fuerza, cinta, bici, piscina y monte. La carrera llega a 25 min continuos.','100,5 kg'],
   ['Semana Santa','22 – 28 mar','2027-03-22','2027-03-28','Descarga completa y calorías a mantenimiento. Monte corto, paseo y poco más.','Pesar lo mismo'],
-  ['Bloque 4 · Volumen','29 mar – 23 may','2027-03-29','2027-05-23','Series de 8-10, Hyrox de mantenimiento y monte de 90 min los sábados. La carrera llega a 50 min.','96,5 kg'],
-  ['Bloque 5 · Verano híbrido','24 may – 1 ago','2027-05-24','2027-08-01','Menos hierro y más aeróbico: 10 km corriendo, 2.800 m nadando y salidas de hasta 2 h al monte.','92 kg'],
+  ['Bloque 4 · Volumen','29 mar – 23 may','2027-03-29','2027-05-23','Series de 8-10, Hyrox de mantenimiento y monte de 90 min los sábados. La carrera llega a 50 min.','95,5 kg'],
+  ['Semana de la boda','24 – 30 may','2027-05-24','2027-05-30','Gimnasio con mitad de series y nada al fallo. El sábado 29, la boda: sin entreno.','95 kg'],
+  ['Bloque 5 · Verano híbrido','31 may – 1 ago','2027-05-31','2027-08-01','Menos hierro y más aeróbico: 10 km corriendo, 2.800 m nadando y salidas de hasta 2 h al monte.','92 kg'],
   ['Agosto · Mantener','2 – 30 ago','2027-08-02','2027-08-30','Dos sesiones de cuerpo entero, nadar y bici libre. La carga de estas semanas se la lleva el examen de inglés.','Pesar lo mismo']
 ];
 /* Resumen de cada bloque para la vista de temporada */
@@ -1833,12 +1890,27 @@ function viewEsqui(){
      '<div><span>Martes</span><span>Fuerza B — torso · <b>Hyrox 19:00</b></span></div>'+
      '<div><span>Miércoles</span><span>Fuerza C — bisagra y unilateral</span></div>'+
      '<div><span>Jueves</span><span>Fuerza D — prevención · <b>Hyrox 19:00</b></span></div>'+
-     '<div><span>Viernes</span><span>Natación</span></div>'+
+     '<div><span>Viernes</span><span>Natación · <b>hasta Cervinia, gimnasio E</b></span></div>'+
      '<div><span>Sábado</span><span>Monte por la mañana</span></div>'+
      '<div><span>Domingo</span><span>Cinta, la tirada larga</span></div>'+
      '</div>'+
      '<p>Cuatro de fuerza, dos clases de Hyrox, una de piscina, el monte del sábado y la tirada larga del domingo: unas 8 horas. Dos dobles a la semana, martes y jueves, y en esos días el mediodía nunca es de pierna. El miércoles y el jueves no llevan cardio a propósito, que es lo que hace que el resto se sostenga.</p>'+
      '<p class="hint">Si el sábado llueve o no hay plan de monte, se cambia por bici estática en el gimnasio sin tocar nada más.</p></section>';
+
+  if(TODAY<=SKI_TO) h+='<section class="section"><h3>Hasta Cervinia: pesas de lunes a viernes</h3>'+
+     '<div class="wlist">'+
+     '<div><span>X 16 · J 17 · V 18</span><span>C, D y E al 60 %. Sin Hyrox</span></div>'+
+     '<div><span>L 21 · M 22 · X 23</span><span>A, B y C con cargas normales · Hyrox suave el 22</span></div>'+
+     '<div><span>J 24 · V 25</span><span>D corto u opcional · libre</span></div>'+
+     '<div><span>L 28 · M 29</span><span>A, último día duro · B con mitad de series y Hyrox suave</span></div>'+
+     '<div><span>X 30 · J 31</span><span>E con 2 vueltas · D ligero</span></div>'+
+     '</div><p>'+esc(COSTILLA_MOD)+'</p>'+
+     '<p class="hint">El gimnasio E es un circuito de pierna para esquí: goblet rápida, saltos laterales, isométrico en pared, zancada caminando y 1 minuto fuerte de bici. Sustituye a la natación del viernes hasta el viaje.</p></section>';
+
+  h+='<section class="section"><h3>La boda, 29 de mayo</h3>'+
+     '<p><b>Objetivo: 95 kg y la mejor forma de tu vida.</b> La curva llega justa: unos 104 kg en el Hyrox, 100,5 el 21 de marzo, 97 el 2 de mayo y 95 el 29.</p>'+
+     '<p>Desde febrero hace falta bajar unos 0,55 kg por semana. Es asumible si la dieta no se vuelve a caer: las semanas de descarga son de entreno, no de dieta, y el déficit sigue.</p>'+
+     '<p class="hint">La semana de la boda, gimnasio con mitad de series. El sábado no se entrena.</p></section>';
 
   h+='<section class="section"><h3>Hyrox Bilbao, 6 de febrero</h3>'+
      '<p>BEC de Barakaldo. Ocho kilómetros partidos en ocho tramos de uno, y entre cada uno una estación: ski erg, empuje de trineo, arrastre de trineo, burpees con salto, remo, paseo del granjero, zancadas con saco y 100 wall balls.</p>'+
