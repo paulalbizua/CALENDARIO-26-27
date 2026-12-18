@@ -1376,7 +1376,7 @@ function dietFor(date, W){
   else if(tr && tr.type==='vacaciones'){ kind='navidad'; name='Día de vacaciones'; notes.push('Fuera de casa: proteína en cada comida y guarnición del tamaño de tu puño. Los horarios son orientativos.'); }
   else if(tr && tr.type==='trabajo'){ kind='viernes'; name='Día de viaje'; notes.push('En restaurante: proteína a la plancha, arroz o patata y verdura. Los lácteos de la noche, en el hotel si puedes.'); }
   else if(ph==='afinado'){ kind='miercoles'; name='Afinado'; }
-  else if(i===5){ kind='evento'; name='Sábado'; notes.push('Hasta las 18:00 llevas unas 1.150 kcal. Si hay evento esta noche, te quedan unas 1.650 de presupuesto, que es una cena de restaurante completa. Si no lo hay, añade arroz o patata en la comida y una cena normal.'); }
+  else if(i===5){ kind='evento'; name='Sábado'; notes.push('Hasta las 18:00 llevas unas 1.100 kcal. Si hay evento esta noche, te quedan unas 1.650 de presupuesto, que es una cena de restaurante completa. Si no lo hay, añade arroz o patata en la comida y una cena normal.'); }
   else if(i===4){ kind='viernes'; name='Viernes'; }
   else if(i===6){ kind='domingo'; name='Domingo'; notes.push('El domingo no se compensa el sábado. Nada de ayunar ni de castigarse con cardio: se vuelve al menú y ya está.'); }
   else if(i===2){ kind='miercoles'; name='Miércoles'; }
@@ -1403,6 +1403,28 @@ function dietFor(date, W){
   if(PHN[ph] && kind!=='esqui' && kind!=='navidad') notes.unshift(PHN[ph]);
 
   let rows=dietRows(kind, i).slice();
+  /* 18/12/2026: no desayuna, solo café americano. La primera toma es a las 13:00 (antes del gimnasio)
+     o después del monte o la cinta el fin de semana. La proteína del desayuno se reparte en el resto. */
+  if(['doble','miercoles','viernes','domingo','evento'].includes(kind)){
+    const first = kind==='evento' ? ['12:00','Al volver de Arraiz','150 g de pavo o jamón cocido, 250 g de queso fresco batido 0 % y 1 pieza de fruta',58,32,4]
+      : kind==='domingo' ? ['12:30','Después de la cinta','Tortilla de 3 huevos con 80 g de jamón cocido, 1 tostada de pan integral y 1 pieza de fruta',34,40,18]
+      : kind==='viernes' ? ['13:00','Primera toma','150 g de pavo o jamón cocido y 1 pieza de fruta',30,27,3]
+      : ['13:00','Antes del gimnasio','120-150 g de pavo o jamón cocido y 1 plátano o 2 tortitas de arroz. Sin esto llegas a la barra con 17 h de ayuno',30,28,3];
+    rows=rows.filter(r=>r[1]!=='Desayuno' && r[1]!=='Pre-gimnasio');
+    rows.unshift(first);
+    notes.push('Sin desayuno: café americano y agua hasta la primera toma.');
+    /* se refuerza la proteína de la comida y de la última toma para llegar a unos 190-200 g */
+    rows=rows.map(r=>{
+      if(r[1]==='Comida'){
+        const gym = kind==='doble' || kind==='miercoles';
+        return [r[0],r[1],r[2]+'. Ración de proteína grande, 50 g más de carne o pescado'+(gym?', y como hoy entrenas, 30 g más de arroz o 100 g más de patata y media cucharada más de AOVE':''),
+          r[3]+12+(gym?2:0), r[4]+(gym?24:0), r[5]+2+(gym?7:0)];
+      }
+      if(r[1]==='Merienda' && kind==='miercoles') return [r[0],r[1],r[2]+' y 15 g de nueces',r[3]+2,r[4]+2,r[5]+9];
+      if(r[1]==='Antes de dormir' && r[2].indexOf('375 g')<0) return [r[0],r[1],'1 vaso y medio de queso fresco batido 0 % (375 g) con canela',41,15,1];
+      return r;
+    });
+  }
   if(kind==='doble'){
     /* el cardio de tarde es a las 18:30: la merienda se adelanta y lleva el hidrato que antes iba a las 19:15 */
     rows=rows.filter(r=>r[1]!=='Antes del cardio').map(r=>r[1]==='Merienda'
