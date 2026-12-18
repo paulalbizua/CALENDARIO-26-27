@@ -309,7 +309,7 @@ function postPhase(w){
 }
 const PHASE_NAME = {
   antes:'Antes de empezar', bloque1:'Bloque 1 · Arranque', bloque2:'Recaída y reentrada',
-  navidad:'Semana de carga', afinado:'Afinado', esqui:'Semana de esquí', post:'Después del esquí',
+  navidad:'Plan nuevo · semana 1', afinado:'Plan nuevo · semana 2', esqui:'Semana de esquí', post:'Después del esquí',
   vuelta:'Vuelta de Cervinia', reinicio:'Reinicio · Enero', bloque3:'Bloque 3 · Fuerza base',
   semanasanta:'Semana Santa · Descarga', bloque4:'Bloque 4 · Volumen y composición',
   bloque5:'Bloque 5 · Verano híbrido', agosto:'Agosto · Mantener'
@@ -381,13 +381,14 @@ function tripOn(date,state){
 
 /* ================= Estudio ================= */
 const SLOTS = [
-  {area:'eng', dow:0, t:'18:15', w:1,   cap:70},
-  {area:'eng', dow:3, t:'18:15', w:1,   cap:70},
+  /* 18/12/2026: las tardes de entreno son a las 18:30, así que el estudio va después */
+  {area:'eng', dow:0, t:'19:20', w:1,   cap:70},
+  {area:'eng', dow:3, t:'20:00', w:1,   cap:60},
   {area:'eng', dow:6, t:'19:30', w:0.8, cap:60},
-  {area:'cera',dow:2, t:'18:30', w:1.5, cap:120},
+  {area:'cera',dow:2, t:'19:15', w:1.5, cap:105},
   {area:'cera',dow:4, t:'19:30', w:1,   cap:90},
   {area:'cera',dow:6, t:'17:30', w:1.2, cap:105},
-  {area:'corr',dow:1, t:'18:15', w:1,   cap:70},
+  {area:'corr',dow:1, t:'19:45', w:1,   cap:70},
   {area:'corr',dow:5, t:'12:00', w:1.2, cap:120},
   {area:'corr',dow:6, t:'15:30', w:1.2, cap:120}
 ];
@@ -638,7 +639,7 @@ const GYM = {
     ['14:20','Calentamiento estándar','8 min'],
     ['14:28','Press banca con mancuernas + remo en polea','3 × 10 + 3 × 10, 75 s'],
     ['14:38','Nordic inverso + gemelo a una pierna','2 × 6 + 3 × 15, 60 s'],
-    ['14:48','Hip thrust + face pull','3 × 10 + 3 × 15, 60 s'],
+    ['14:48','Puente de glúteo con barra en el suelo + face pull','3 × 12 + 3 × 15, 60 s'],
     ['14:58','Cuello isométrico','2 × 30 s'],
     ['15:03','Movilidad de cadera y tobillo','6 min']],
     foot:'RPE 7 como techo, nada al fallo. Las piernas vienen del miércoles.'},
@@ -653,67 +654,69 @@ const GYM = {
     ['14:57','Jalón al pecho + face pull','2 × 10 + 2 × 15, 45 s']],
     foot:'Resistencia de cuádriceps y plano lateral: lo que se nota el tercer día en pista. Sin burpees.'},
 
-  /* ---------- Bloque 3 · Fuerza base (25 ene – 21 mar) ---------- */
-  A3:{name:'Gimnasio A', what:'Fuerza de pierna', end:'15:09', day:'lunes', rows:[
-    ['14:20','Calentamiento estándar','8 min'],
-    ['14:28','Sentadilla, series de aproximación','2 × 5 (barra → 60 %)'],
-    ['14:32','Sentadilla trasera','la carga de la semana, 2 min 30 s'],
-    ['14:45','Press banca + remo con mancuerna','4 × 6 + 4 × 10 por lado, 90 s'],
-    ['14:56','Nordic curl (bajada 4 s) + Pallof press','3 × 5 + 3 × 10 por lado, 60 s'],
-    ['15:04','Cuello isométrico, 4 direcciones','2 × 30 s cada una']],
-    foot:'Mientras sigas haciendo contacto los lunes, el Nordic y el cuello no se saltan.'},
-  B3:{name:'Gimnasio B', what:'Empuje y tracción', end:'15:09', day:'martes', rows:[
-    ['14:20','Calentamiento + 20 rotaciones de hombro con banda','8 min'],
-    ['14:28','Lanzamiento de balón medicinal al pecho','4 × 4, 60 s'],
-    ['14:32','Press militar de pie','la carga de la semana, 2 min'],
-    ['14:44','Dominadas lastradas + press inclinado con mancuernas','4 × 5 + 4 × 8, 90 s'],
-    ['14:56','Remo en T + face pull','3 × 10 + 3 × 15, 75 s'],
-    ['15:04','Y-T-W en prono','2 × 8 cada letra, 45 s']],
-    foot:'Las dominadas lastradas son tu mejor indicador de composición: pesan menos cada mes aunque no cambie la fuerza.'},
-  C3:{name:'Gimnasio C', what:'Bisagra y unilateral', end:'15:09', day:'miércoles', rows:[
-    ['14:20','Calentamiento estándar','8 min'],
-    ['14:28','Peso muerto hexagonal, aproximación','2 × 5'],
-    ['14:32','Peso muerto con barra hexagonal','la carga de la semana, 2 min 30 s'],
-    ['14:45','Zancada búlgara + Copenhagen plank','3 × 8 por pierna + 3 × 30 s por lado, 75 s'],
-    ['14:56','Curl femoral tumbado + gemelo a una pierna','3 × 10 + 3 × 15, 60 s'],
-    ['15:04','Rueda abdominal o plancha con disco','3 × 8']],
-    foot:'La sesión de cadena posterior. Con Cervinia hecha, es aquí donde se sostiene la fuerza mientras baja el peso.'},
-  D3:{name:'Gimnasio D', what:'Mantenimiento y prevención', end:'15:09', day:'jueves', rows:[
-    ['14:20','Calentamiento estándar','8 min'],
-    ['14:28','Press banca con mancuernas + remo en polea','3 × 10 + 3 × 10, 75 s'],
-    ['14:38','Hip thrust + gemelo a una pierna','3 × 10 + 3 × 15, 60 s'],
-    ['14:48','Nordic inverso + face pull','2 × 6 + 3 × 15, 60 s'],
-    ['14:58','Cuello isométrico','2 × 30 s'],
-    ['15:03','Movilidad de cadera y tobillo','6 min']],
-    foot:'RPE 7 como techo. Las piernas vienen del miércoles y mañana hay natación.'},
+  /* ---------- Bloque 3 · Fuerza base y motor (8 ene – 21 mar). Rehecho el 18/12/2026 sin Hyrox:
+     cada sesión acaba con 6-10 min de acondicionamiento estilo rugby. ---------- */
+  A3:{name:'Gimnasio A', what:'Pierna fuerte y potencia', end:'15:09', day:'lunes', rows:[
+    ['14:20','Calentamiento estándar','7 min'],
+    ['14:27','Salto al cajón (bajando del cajón, no saltando hacia abajo)','3 × 3, 45 s'],
+    ['14:31','Sentadilla trasera, con 2 series de aproximación','la carga de la semana, 2 min 30 s'],
+    ['14:45','Nordic curl (bajada 4 s) + zancada inversa con mancuernas','3 × 5 + 3 × 8 por pierna, 60 s'],
+    ['14:55','Motor: bici de aire o estática','8 × 20 s a tope / 40 s muy suave'],
+    ['15:03','Pallof press + cuello isométrico','2 × 10 por lado + 2 × 30 s']],
+    foot:'Potencia antes que fuerza y fuerza antes que motor: es el orden de un delantero. Los 20 s de bici, de verdad a tope; los 40 s, de verdad suaves.'},
+  B3:{name:'Gimnasio B', what:'Torso fuerte y remo', end:'15:09', day:'martes', rows:[
+    ['14:20','Calentamiento + 20 rotaciones de hombro con banda','7 min'],
+    ['14:27','Lanzamiento de balón medicinal al pecho, contra la pared','3 × 5, 45 s'],
+    ['14:31','Press banca','la carga de la semana, 2 min'],
+    ['14:43','Dominadas (lastradas cuando salgan 8 limpias) + remo con mancuerna','4 × 5 + 4 × 8 por lado, 90 s'],
+    ['14:54','Press militar con mancuernas + face pull','3 × 8 + 3 × 15, 60 s'],
+    ['15:02','Motor: remoergómetro','6 × 30 s fuerte / 30 s suave']],
+    foot:'El remo del final es de tracción y de pulmón a la vez: espalda recta y empuja con las piernas, no tires con los brazos. Esta tarde, bici estática.'},
+  C3:{name:'Gimnasio C', what:'Bisagra, unilateral y acarreos', end:'15:09', day:'miércoles', rows:[
+    ['14:20','Calentamiento estándar','7 min'],
+    ['14:27','Peso muerto hexagonal, aproximación','2 × 5'],
+    ['14:31','Peso muerto con barra hexagonal','la carga de la semana, 2 min 30 s'],
+    ['14:44','Zancada búlgara + Copenhagen plank','3 × 8 por pierna + 3 × 25 s por lado, 75 s'],
+    ['14:55','Motor: empuje de trineo 20 m + paseo del granjero 40 m','4 vueltas, 60 s entre vueltas'],
+    ['15:05','Rueda abdominal','2 × 8']],
+    foot:'Trineo y granjero son tu terreno: premian el peso y la fuerza. Sin trineo, cinta sin motor empujando o 30 s de sentadilla goblet rápida.'},
+  D3:{name:'Gimnasio D', what:'Motor y prevención', end:'15:09', day:'jueves', rows:[
+    ['14:20','Calentamiento estándar','7 min'],
+    ['14:27','Press banca con mancuernas + remo en polea','3 × 10 + 3 × 10, 60 s'],
+    ['14:37','Puente de glúteo con barra en el suelo + face pull','3 × 12 + 3 × 15, 60 s'],
+    ['14:47','Motor: repetición de esfuerzos, bici y remo alternos','7 × (1 min fuerte / 1 min suave)'],
+    ['15:01','Cuello isométrico + movilidad de cadera y tobillo','2 × 30 s + 6 min']],
+    foot:'El trabajo del rugby es repetir esfuerzos y recuperar rápido, y eso es esta sesión. Fuerte es un 8 sobre 10, no un 10. Esta tarde, piscina.'},
 
   /* ---------- Bloque 4 · Volumen y composición (29 mar – 23 may) ---------- */
   A4:{name:'Gimnasio A', what:'Pierna, volumen', end:'15:09', day:'lunes', rows:[
-    ['14:20','Calentamiento estándar','8 min'],
-    ['14:28','Sentadilla trasera','la carga de la semana, 2 min'],
-    ['14:42','Prensa o hack + curl femoral tumbado','3 × 12 + 3 × 12, 75 s'],
-    ['14:54','Nordic curl + Pallof press','3 × 5 + 3 × 10 por lado, 60 s'],
-    ['15:03','Cuello isométrico','2 × 30 s']],
+    ['14:20','Calentamiento estándar','7 min'],
+    ['14:27','Sentadilla trasera','la carga de la semana, 2 min'],
+    ['14:40','Prensa o hack + curl femoral tumbado','3 × 12 + 3 × 12, 60 s'],
+    ['14:51','Nordic curl + Pallof press','2 × 5 + 2 × 10 por lado, 45 s'],
+    ['14:57','Motor: sprints en bici','10 × 15 s a tope / 45 s suave']],
     foot:'Más repeticiones y menos peso. En déficit, el volumen es lo que mantiene el músculo, no la carga máxima.'},
   B4:{name:'Gimnasio B', what:'Torso, volumen', end:'15:09', day:'martes', rows:[
-    ['14:20','Calentamiento + rotaciones de hombro con banda','8 min'],
-    ['14:28','Press banca','la carga de la semana, 2 min'],
-    ['14:40','Dominadas + press militar con mancuernas','4 × 8 + 3 × 10, 75 s'],
-    ['14:52','Remo en T + elevaciones laterales','3 × 12 + 3 × 15, 60 s'],
-    ['15:02','Face pull + Y-T-W en prono','3 × 15 + 2 × 8, 45 s']]},
-  C4:{name:'Gimnasio C', what:'Bisagra y unilateral', end:'15:09', day:'miércoles', rows:[
-    ['14:20','Calentamiento estándar','8 min'],
-    ['14:28','Peso muerto con barra hexagonal','la carga de la semana, 2 min'],
-    ['14:42','Zancada caminando + step-up al cajón','3 × 10 por pierna + 3 × 10 por pierna, 75 s'],
-    ['14:54','Copenhagen plank + rueda abdominal','3 × 30 s por lado + 3 × 8, 60 s'],
-    ['15:03','Gemelo a una pierna','3 × 15']],
+    ['14:20','Calentamiento + rotaciones de hombro con banda','7 min'],
+    ['14:27','Press banca','la carga de la semana, 2 min'],
+    ['14:39','Dominadas + press militar con mancuernas','4 × 8 + 3 × 10, 75 s'],
+    ['14:51','Remo en T + elevaciones laterales','3 × 12 + 3 × 15, 45 s'],
+    ['15:00','Motor: remoergómetro','4 × 250 m, 60 s de pausa']],
+    foot:'Apunta el tiempo de los 250 m: tiene que bajar mes a mes aunque bajes de peso.'},
+  C4:{name:'Gimnasio C', what:'Bisagra, unilateral y trineo', end:'15:09', day:'miércoles', rows:[
+    ['14:20','Calentamiento estándar','7 min'],
+    ['14:27','Peso muerto con barra hexagonal','la carga de la semana, 2 min'],
+    ['14:40','Zancada caminando + step-up al cajón','3 × 10 por pierna + 3 × 10 por pierna, 60 s'],
+    ['14:51','Copenhagen plank + rueda abdominal','3 × 30 s por lado + 3 × 8'],
+    ['14:59','Motor: empuje de trineo','6 × 20 m, 45 s']],
     foot:'La zancada caminando con 100 kg encima es cara: empieza con mancuernas ligeras y sube despacio.'},
-  D4:{name:'Gimnasio D', what:'Circuito de densidad', end:'15:09', day:'jueves', rows:[
-    ['14:20','Calentamiento estándar','8 min'],
-    ['14:28','Circuito 1: remo en polea, press con mancuernas, hip thrust','3 vueltas de 10 reps, 45 s entre ejercicios'],
-    ['14:45','Circuito 2: 2 min de remo o bici + plancha 40 s','3 vueltas'],
-    ['15:00','Movilidad de cadera y hombro','8 min']],
-    foot:'Sesión de gasto, no de fuerza. RPE 7 y ninguna serie al fallo.'},
+  D4:{name:'Gimnasio D', what:'Circuito de rugby', end:'15:09', day:'jueves', rows:[
+    ['14:20','Calentamiento estándar','7 min'],
+    ['14:27','Circuito 1: remo en polea, press con mancuernas, puente de glúteo con barra en el suelo','3 vueltas de 10 reps, 45 s entre ejercicios'],
+    ['14:44','Circuito 2, cada 2 min: 200 m de remo + 5 sprawls + 20 m de granjero','6 rondas; lo que sobre del minuto, descanso'],
+    ['14:57','Plancha lateral + cuello isométrico','2 × 30 s por lado + 2 × 30 s'],
+    ['15:02','Movilidad de cadera y hombro','7 min']],
+    foot:'Es lo más parecido a un partido que vas a hacer en el gimnasio: esfuerzo, suelo, levantarse y otra vez. RPE 8 y ninguna serie al fallo.'},
 
   /* ---------- Bloque 5 · Verano híbrido (24 may – 1 ago) y agosto ---------- */
   A5:{name:'Gimnasio A', what:'Pierna, volumen mínimo', end:'15:09', day:'lunes', rows:[
@@ -721,14 +724,14 @@ const GYM = {
     ['14:28','Sentadilla trasera','la carga de la semana, 2 min 30 s'],
     ['14:40','Peso muerto rumano + Nordic curl','3 × 8 + 3 × 5, 90 s'],
     ['14:52','Pallof press + plancha lateral','3 × 10 por lado + 3 × 30 s, 45 s'],
-    ['15:00','Cuello isométrico y movilidad','2 × 30 s + 5 min']],
+    ['15:00','Motor: bici','6 × 30 s fuerte / 30 s suave + cuello 2 × 30 s']],
     foot:'Pocas series y pesadas. Lo que quema ya lo pone la bici y la carrera; esto solo protege lo que hay debajo.'},
   B5:{name:'Gimnasio B', what:'Torso, volumen mínimo', end:'15:09', day:'martes', rows:[
     ['14:20','Calentamiento + rotaciones de hombro con banda','8 min'],
     ['14:28','Press banca','la carga de la semana, 2 min 30 s'],
     ['14:40','Dominadas lastradas + press militar','4 × 6 + 3 × 8, 90 s'],
     ['14:52','Remo en T + face pull','3 × 10 + 3 × 15, 60 s'],
-    ['15:02','Y-T-W en prono','2 × 8 cada letra']]},
+    ['15:02','Motor: remoergómetro','5 × 30 s fuerte / 30 s suave']]},
   C5:{name:'Gimnasio C', what:'Potencia y unilateral', end:'15:09', day:'miércoles', rows:[
     ['14:20','Calentamiento estándar','8 min'],
     ['14:28','Salto al cajón + lanzamiento de balón','4 × 3 + 4 × 4, 60 s'],
@@ -746,8 +749,8 @@ const GYM = {
 const GYM_MOD = {
   bloque1:'',
   bloque2:'',
-  navidad:'',
-  afinado:'',
+  navidad:'Primera semana con las sesiones nuevas: tres series por ejercicio y cargas al 70-75 %. Vienes de la reentrada al 60 %; nada al fallo.',
+  afinado:'Segunda semana con las sesiones nuevas: series completas y cargas al 75-80 %, dejando una o dos repeticiones en el depósito.',
   vuelta:'',
   reinicio:'Reinicio: tres series por ejercicio y cargas al 70 %. Dos semanas para volver, no para recuperar lo perdido en Cervinia.',
   bloque3:'',
@@ -759,6 +762,7 @@ const GYM_MOD = {
 };
 /* Qué sesiones toca cada bloque. El orden es lunes, martes, miércoles, jueves. */
 const GYM_SET = {
+  navidad:['A3','B3','C3','D3'], afinado:['A3','B3','C3','D3'],
   reinicio:['A3','B3','C3','D3'], bloque3:['A3','B3','C3','D3'],
   bloque4:['A4','B4','C4','D4'],
   bloque5:['A5','B5','C5','D5'], semanasanta:['A5','B5','C5','D5'], agosto:['A5','B5','C5','D5']
@@ -839,7 +843,10 @@ function runFor(date){
    Objetivo: HYROX Bilbao, BEC de Barakaldo, 6-7 de febrero de 2027, en relevos. */
 const HYROX_FROM='2026-12-08', HYROX_RACE='2027-02-06';
 const HYROX_DIAS=[1,3];   // martes y jueves
+/* 18/12/2026: Hyrox fuera del plan (no hay hueco para ir al box). Se deja el código por si vuelve. */
+const HYROX_ACTIVO=false;
 function hyroxOn(date){
+  if(!HYROX_ACTIVO) return false;
   if(date<HYROX_FROM) return false;
   const ph=phaseOf(date);
   if(ph==='esqui') return false;
@@ -878,13 +885,13 @@ const RECAIDA_FROM='2026-12-14', RECAIDA_HASTA='2026-12-15', REENTRADA_HASTA='20
 function recaida(date){ return date>=RECAIDA_FROM && date<=RECAIDA_HASTA; }
 const COSTILLA_MOD='Costilla: esta semana fuera remo con barra, ski erg, burpees y wall balls, y nada de aguantar la respiración apretando. Si un ejercicio duele más de 3 sobre 10, o duele al respirar hondo, quítalo ese día.';
 /* Hasta Cervinia: pesas de lunes a viernes (rehecho el 16/12/2026). El viernes, gimnasio E. */
-const CERV_WEEKS=['2026-12-14','2026-12-21','2026-12-28'];
+const CERV_WEEKS=['2026-12-14'];   /* 18/12: desde el 21 ya no se prepara Cervinia, va la semana normal */
 const CERV = {
   '2026-12-16':{k:'C', e:'Al 60 %', m:['Vuelta al gimnasio tras la recaída: 2 series por ejercicio al 60 % y nada al fallo. El peso muerto, ligero y con técnica limpia.', COSTILLA_MOD]},
-  '2026-12-17':{k:'D', e:'Al 60 %', m:['Reentrada: 2 series por ejercicio. Hoy no vas a Hyrox.', COSTILLA_MOD]},
+  '2026-12-17':{k:'D', e:'Al 60 %', m:['Reentrada: 2 series por ejercicio.', COSTILLA_MOD]},
   '2026-12-18':{k:'E', e:'3 vueltas suaves', m:['Reentrada: 3 vueltas a ritmo cómodo. Sustituye a la natación hasta Cervinia.', COSTILLA_MOD]},
   '2026-12-21':{k:'A', e:'Cargas normales', m:['Semana de carga: cargas normales. Es la semana que más se nota en pista.']},
-  '2026-12-22':{k:'B', e:'Cargas normales', m:['Press de banca ligero al principio: es el que más tira de la costilla.']},
+  '2026-12-22':{k:'B', e:'Cargas normales', m:['Press de banca ligero al principio: es el que más tira de la costilla. Esta tarde, bici estática a las 18:30.']},
   '2026-12-23':{k:'C', e:'Cargas normales', m:['Antes del peso muerto: saltos laterales 3 × 6 por lado, aterrizando y estabilizando 1 s. Si no aterrizas estable, acorta el salto.']},
   '2026-12-24':{k:'D', e:'Corta u opcional', opt:true, m:['Nochebuena: versión corta de 30 min (la mitad de los ejercicios) o libre. No pasa nada si no vas.']},
   '2026-12-28':{k:'A', e:'Último día duro', m:['El último día duro de pierna antes de Cervinia. Cargas normales, nada al fallo.']},
@@ -905,14 +912,15 @@ function z2only(txt, alt){ return sinIntensidad() ? alt : txt; }
 
 /* Paseo diario. Es el único que empieza hoy mismo: andar no es volumen de entreno. */
 function paseoFor(date, tareas){
+  /* 18/12/2026: el paseo va a las 18:30, al llegar del trabajo, salvo los días con bici o piscina. */
   const yaHayCardio=(tareas||[]).some(t=>t.cat==='z2'||t.cat==='speed');
-  if(date<=DIETA_TO)
-    return {dur:'30 min', t:'21:45', sub:'Ritmo cómodo, 4,5-5 km/h. Mientras haya dieta en marcha no pasa de aquí.'};
   if(yaHayCardio)
-    return {dur:'20 min', t:'21:45', sub:'Corto: hoy ya has entrenado. Es para no pasar la noche sentado.'};
+    return {dur:'20 min', t:'21:30', sub:'Corto, después de cenar: hoy ya has entrenado. Es para no pasar la noche sentado.'};
+  if(date<=DIETA_TO)
+    return {dur:'30 min', t:'18:30', sub:'Al llegar del trabajo. Ritmo cómodo, 4,5-5 km/h. Mientras haya dieta en marcha no pasa de aquí.'};
   const w=weekNum(date);
-  if(w<=14) return {dur:'40 min', t:'21:45', sub:'A buen paso, 5,5-6 km/h. Si pillas cuestas, mejor.'};
-  return {dur:'45 min', t:'21:45', sub:'A buen paso, 5,5-6,5 km/h. Si pillas cuestas, mejor.'};
+  if(w<=14) return {dur:'40 min', t:'18:30', sub:'Al llegar del trabajo. A buen paso, 5,5-6 km/h. Si pillas cuestas, mejor.'};
+  return {dur:'45 min', t:'18:30', sub:'Al llegar del trabajo. A buen paso, 5,5-6,5 km/h. Si pillas cuestas, mejor.'};
 }
 
 /* Carrera corta del lunes por la tarde */
@@ -938,12 +946,13 @@ function spinFor(date){
 function monteFor(date){
   const w=weekNum(date);
   const ph=phaseOf(date);
-  if(ph==='agosto') return {dur:'60-75 min', main:'Suave. En agosto manda el examen.'};
-  if(isDeload(date)) return {dur:'45-60 min', main:'Corto y sin buscar desnivel. Semana de descarga.'};
-  if(w<=11) return {dur:'60-75 min', main:'Busca desnivel. Bajar cuesta abajo es trabajo excéntrico de cuádriceps, lo más parecido a esquiar que hay sin nieve.'};
-  if(w<=20) return {dur:'75-90 min', main:'Con desnivel. Esta es tu sesión larga de la semana.'};
-  if(w<=28) return {dur:'90 min', main:'Con desnivel, y mejor si es continuo que con paradas.'};
-  return {dur:'90-120 min', main:'La salida larga. Lleva agua y algo de comer a partir de hora y media.'};
+  /* Arraiz, unos 90 min (18/12/2026). */
+  if(ph==='agosto') return {dur:'60-75 min', main:'Arraiz suave. En agosto manda el examen.'};
+  if(isDeload(date)) return {dur:'60 min', main:'Arraiz corto y sin apretar en las subidas. Semana de descarga.'};
+  if(w<=11) return {dur:'90 min', main:'Arraiz. Subidas a ritmo de poder hablar a frases cortas y bajadas controladas: bajar es trabajo excéntrico de cuádriceps, lo más parecido a esquiar sin nieve.'};
+  if(w<=20) return {dur:'90 min', main:'Arraiz, continuo y sin paradas. Las dos subidas más duras, a ritmo de tempo: respiración fuerte pero sin ahogarte.'};
+  if(w<=28) return {dur:'90 min', main:'Arraiz. Prueba a hacer el mismo recorrido 5 minutos más rápido que hace un mes, al mismo pulso.'};
+  return {dur:'90-120 min', main:'Arraiz largo, o enlaza con Pagasarri. Lleva agua y algo de comer a partir de hora y media.'};
 }
 /* Bici estática larga del sábado */
 function satBikeFor(date){
@@ -1030,7 +1039,7 @@ function buildWeek(mon,state){
   /* --- Gimnasio --- */
   const DEF=gymSet(phaseOf(dates[2]));
   const gymPlan={}; const lost=[];
-  const LIGHT=['afinado','semanasanta','agosto'];   // semanas de solo dos sesiones
+  const LIGHT=['semanasanta','agosto'];   // semanas de solo dos sesiones
   const twoDays=[0,2];       // lunes y miércoles
   const cervWeek=CERV_WEEKS.includes(mon);
   if(cervWeek){
@@ -1076,47 +1085,31 @@ function buildWeek(mon,state){
         detail:{type:'gym', k:kk, mods:cv.m.slice(), iso:iso2}});
       continue;
     }
-    let emph = mon===BODA_WEEK ? 'Mitad de series' : rm ? (rm==='enfermo'?'Al 60-70 %':'Una serie menos') : (ph==='afinado'?'Afinado':(mondayOf(d)==='2026-12-07'?'Al 70 %':((ld&&ld.deload)?'Descarga':(ld?ld.main:''))));
+    let emph = mon===BODA_WEEK ? 'Mitad de series' : rm ? (rm==='enfermo'?'Al 60-70 %':'Una serie menos') : (ph==='navidad'?'Al 70-75 %':ph==='afinado'?'Al 75-80 %':(mondayOf(d)==='2026-12-07'?'Al 70 %':((ld&&ld.deload)?'Descarga':(ld?ld.main:''))));
     const iso = kk==='C' ? isoFor(d) : null;
     if(false) mods.push('Antes del peso muerto: saltos laterales 3 × 6 por lado, aterrizando y estabilizando 1 s. Si no aterrizas estable, acorta el salto.');
     push(d,{id:'gym', cat:'gym', t:'14:20', title:g.name, sub:g.what+'. Hasta las '+g.end+'.', emph,
       detail:{type:'gym', k:kk, mods, iso}});
   }
 
-  /* --- Tardes: clases de Hyrox los martes y jueves desde el 8 de diciembre --- */
-  for(const i of [0,1,3]){
-    const d=dates[i]; if(!active(d)) continue;
-    const ph=phaseOf(d);
-    if((ph==='afinado' && d!=='2026-12-29') || ph==='esqui') continue;
-    const tr=trip[d];
-    if(tr) continue;
-    if(hyroxOn(d)){
-      const hx=hyroxFor(d);
-      push(d,{id:'hyrox', cat:'speed', t:'19:00', title:'Hyrox, clase en el box', sub:hx.main, detail:{type:'hyrox', hx, d}});
-      continue;
-    }
-    if(i===3) continue;                 /* el jueves solo lleva clase */
-    if(d>=HYROX_FROM) continue;         /* con Hyrox en marcha, el lunes no lleva cinta: dos dobles por semana y basta */
-    if(d<=DIETA_TO) continue;           /* mientras dure la dieta, la tarde es el paseo diario */
-    if(ph==='agosto'){
-      if(i===1) push(d,{id:'spin', cat:'z2', t:'19:30', title:'Bici estática, 45 min', sub:'Opcional. En agosto manda el examen.', count:false, detail:{type:'spin', b:{dur:'45 min', main:'Zona 2 suave.'}}});
-      continue;
-    }
-    if(i===0){
-      const r=runCortaFor(d);
-      push(d,{id:'runcorta', cat:'speed', t:'19:30', title:'Cinta, '+r.total, sub:r.main+'.', detail:{type:'run', r, cinta:true}});
-    } else {
-      const b=spinFor(d);
-      push(d,{id:'spin', cat:'z2', t:'19:30', title:'Bici estática, '+b.dur, sub:b.main, detail:{type:'spin', b}});
-    }
-  }
-
-  /* --- Días de la fase de afinado sin gimnasio --- */
+  /* --- Tardes (rehecho el 18/12/2026, sin Hyrox): a las 18:30, al llegar del trabajo.
+         Martes, bici estática. Jueves, natación. Lunes, miércoles y viernes, paseo.
+         Dos dobles por semana como techo mientras haya déficit. --- */
   for(const i of [1,3]){
-    const d=dates[i]; if(!active(d) || isSki(d) || blocked(d)) continue;
-    if(phaseOf(d)!=='afinado' || cervWeek) continue;
-    if(i===1) push(d,{id:'z2', cat:'z2', t:'18:00', title:'Zona 2, 30 min + movilidad', sub:'Muy suave. Mover sin cansar.', detail:{type:'z2', extra:''}});
-    else push(d,{id:'rest', cat:'check', t:'', title:'Descanso', sub:'Mañana empieza el esquí.', count:false, detail:{type:'text', html:'<p>Prepara la maleta y duerme. No existe la última sesión que te pone más en forma.</p>'}});
+    const d=dates[i]; if(!active(d) || d<'2026-12-21') continue;
+    const ph=phaseOf(d);
+    if(ph==='esqui' || ph==='vuelta') continue;
+    if(ph==='navidad' && i===3) continue;               /* jueves 24, Nochebuena */
+    if(trip[d]) continue;
+    if(i===1){
+      let b=spinFor(d);
+      if(ph==='navidad') b={dur:'40 min', main:'Zona 2, cadencia 85-95. Primera tarde de bici: que te deje hablar.'};
+      const opt=ph==='agosto';
+      push(d,{id:'spin', cat:'z2', t:'18:30', title:'Bici estática, '+b.dur, sub:(opt?'Opcional. ':'')+b.main, count:!opt, detail:{type:'spin', b}});
+    } else {
+      const sw=swimFor(d);
+      push(d,{id:'swim', cat:'z2', t:'18:30', title:'Natación, 45 min', sub:sw.total+'. Base aeróbica sin impacto: lo que el cuerpo agradece tras cuatro días de hierro.', detail:{type:'swim', sw}});
+    }
   }
 
   /* --- Viernes --- */
@@ -1125,7 +1118,7 @@ function buildWeek(mon,state){
     if(ph==='afinado') push(fri,{id:'rest', cat:'check', t:'', title:'Descanso', sub:'Mañana empieza el esquí. Hoy no se entrena.', count:false, detail:{type:'text', html:'<p>Prepara la maleta y duerme.</p>'}});
     else if(ph==='navidad') push(fri,{id:'z2opt', cat:'z2', t:'12:00', title:'Paseo largo, 45 min', sub:'Opcional. Hoy manda la familia.', count:false, detail:{type:'monte'}});
     else if(costilla(fri)) push(fri,{id:'spin', cat:'z2', t:'18:00', title:'Bici estática, 40 min', sub:'Sustituye a la natación mientras la costilla esté tocada: el crol rota el tronco.', detail:{type:'spin', b:{dur:'40 min', main:'Zona 2 suave, sentado y sin forzar la respiración.'}}});
-    else { const sw=swimFor(fri); push(fri,{id:'swim', cat:'z2', t:'18:00', title:'Natación, 45 min', sub:sw.total+'. Tu sesión fija de base aeróbica.', detail:{type:'swim', sw}}); }
+    else push(fri,{id:'rest', cat:'check', t:'', title:'Sin gimnasio: descanso activo', sub:'Paseo a las 18:30 y 20 min de movilidad. Mañana, monte.', count:false, detail:{type:'text', html:'<p><b>El viernes no se entrena a propósito.</b> Cuatro días de hierro, bici el martes y piscina el jueves: el músculo se construye hoy, no en la sesión.</p><p>Paseo largo a buen paso y la movilidad de 20 minutos. Si te apetece mucho moverte, 30 minutos de bici muy suave y nada más.</p>'}});
   }
 
   /* --- Sábado y domingo --- */
@@ -1134,7 +1127,7 @@ function buildWeek(mon,state){
     const ph=phaseOf(sat);
     const bk=(ph==='afinado')?null:satBikeFor(sat);
     const exd=(state.settings&&state.settings.caeDate)||CAE_EXAM;
-    if(sat===HYROX_RACE){
+    if(HYROX_ACTIVO && sat===HYROX_RACE){
       push(sat,{id:'race', cat:'speed', t:'', title:'HYROX Bilbao', sub:'BEC de Barakaldo. Hoy no se entrena: hoy se compite.', detail:{type:'text', html:
         '<p><b>Desayuna como un día de entreno normal</b>, dos o tres horas antes de tu salida. Nada nuevo hoy.</p>'+
         '<p><b>Las ocho estaciones</b>, en orden: ski erg 1.000 m, empuje de trineo 50 m, arrastre de trineo 50 m, burpees con salto 80 m, remo 1.000 m, paseo del granjero 200 m, zancadas con saco 100 m y 100 wall balls. Entre cada una, 1 km corriendo.</p>'+
@@ -1144,7 +1137,7 @@ function buildWeek(mon,state){
       if(ph!=='navidad') push(sat,{id:'evento', cat:'trip', t:'', title:'¿Hay evento hoy?', sub:'Si lo hay, pon el número de copas antes de salir.', count:false, detail:{type:'evento'}});
     }
     else if(sat===BODA){
-      push(sat,{id:'boda', cat:'trip', t:'', title:'Boda', sub:'Hoy no se entrena. Objetivo cumplido: 95 kg.', count:false, detail:{type:'text', html:
+      push(sat,{id:'boda', cat:'trip', t:'', title:'Boda', sub:'Hoy no se entrena. Objetivo: 100 kg y la mejor forma de tu vida.', count:false, detail:{type:'text', html:
         '<p><b>Hoy no se entrena:</b> el trabajo está hecho.</p>'+
         '<p>Desayuna normal, bebe agua durante todo el día y alterna cada copa con un vaso de agua.</p>'+
         '<p class="hint">Mañana, paseo y nada más. El lunes vuelve la rutina.</p>'}});
@@ -1155,7 +1148,7 @@ function buildWeek(mon,state){
     }
     else if(bk){
       const mt=monteFor(sat);
-      push(sat,{id:'monte', cat:'z2', t:'10:00', title:'Monte, '+mt.dur,
+      push(sat,{id:'monte', cat:'z2', t:'10:00', title:'Monte · Arraiz, '+mt.dur,
         sub:mt.main+' Si llueve o no hay plan, bici estática '+bk.dur+' en el gimnasio.',
         detail:{type:'monte', mt, bk}});
     }
@@ -1165,7 +1158,7 @@ function buildWeek(mon,state){
     const ph=phaseOf(sun);
     if(ph==='afinado') push(sun,{id:'z2opt', cat:'z2', t:'11:00', title:'Paseo largo, 45 min', sub:'Opcional. Recuperación activa, sin intensidad.', count:false, detail:{type:'monte'}});
     else if(sun===addDays(BODA,1)) push(sun,{id:'z2opt', cat:'mob', t:'12:00', title:'Paseo, 45 min', sub:'Ayer fue la boda. Hoy solo andar.', count:false, detail:{type:'paseo', p:{dur:'45 min', sub:'Suave. Recuperación activa.'}}});
-    else if(sun===addDays(HYROX_RACE,1)) push(sun,{id:'z2opt', cat:'mob', t:'12:00', title:'Paseo largo, 45 min', sub:'Ayer corriste Hyrox. Hoy solo andar.', count:false, detail:{type:'paseo', p:{dur:'45 min', sub:'Suave. Recuperación activa del día después.'}}});
+    else if(HYROX_ACTIVO && sun===addDays(HYROX_RACE,1)) push(sun,{id:'z2opt', cat:'mob', t:'12:00', title:'Paseo largo, 45 min', sub:'Ayer corriste Hyrox. Hoy solo andar.', count:false, detail:{type:'paseo', p:{dur:'45 min', sub:'Suave. Recuperación activa del día después.'}}});
     else { const r=runFor(sun); push(sun,{id:'run', cat:'speed', t:'11:00', title:r.label+r.total, sub:(r.opt?'Opcional estas dos primeras semanas. ':'')+r.main+'.', count:!r.opt, detail:{type:'run', r}}); }
   }
 
@@ -1243,7 +1236,7 @@ function buildWeek(mon,state){
 function dietRows(kind, dw){
   if(kind==='doble'){
     if(dw===0) return [
-    ["07:15","Desayuno","Café con leche semidesnatada, tortilla de 3 huevos, 40 g de pan integral, 1 vaso de queso fresco batido 0 % (250 g) con canela y 10 g de nueces",58,38,26],
+    ["07:15","Desayuno","Café solo, tortilla de 3 huevos, 40 g de pan integral, 1 vaso de queso fresco batido 0 % (250 g) con canela y 10 g de nueces",58,38,26],
     ["13:30","Pre-gimnasio","1 plátano y café",1,27,0],
     ["15:30","Comida","Pechuga de pollo a la plancha (250 g) con ajo y pimentón, 75 g de arroz en crudo o 320 g de patata, verduras (200 g), 1 cucharada de AOVE y 1 pieza de fruta",67,88,18],
     ["18:00","Merienda","1 vaso de queso fresco batido 0 % (250 g) con canela y 15 g de nueces",30,11,10],
@@ -1251,7 +1244,7 @@ function dietRows(kind, dw){
     ["21:15","Cena","Merluza al horno (220 g), 250 g de patata, verduras (150 g) y 1 cucharada de AOVE",45,50,13],
     ["22:45","Antes de dormir","1 vaso de queso fresco batido 0 % (250 g) con canela",28,10,0]];
     if(dw===1) return [
-    ["07:15","Desayuno","Café con leche semidesnatada, tortilla de 3 huevos, 40 g de pan integral, 1 vaso de queso fresco batido 0 % (250 g) con canela y 10 g de nueces",58,38,26],
+    ["07:15","Desayuno","Café solo, tortilla de 3 huevos, 40 g de pan integral, 1 vaso de queso fresco batido 0 % (250 g) con canela y 10 g de nueces",58,38,26],
     ["13:30","Pre-gimnasio","1 plátano y café",1,27,0],
     ["15:30","Comida","Salmón o atún a la plancha (170 g), 75 g de arroz en crudo o 320 g de patata, verduras (200 g), 1 cucharada de AOVE y 1 pieza de fruta",43,88,32],
     ["18:00","Merienda","1 vaso de queso fresco batido 0 % (250 g) con canela y 15 g de nueces",30,11,10],
@@ -1259,7 +1252,7 @@ function dietRows(kind, dw){
     ["21:15","Cena","Pechuga de pavo a la plancha (200 g), 250 g de patata, verduras (150 g) y 1 cucharada de AOVE",51,50,15],
     ["22:45","Antes de dormir","1 vaso de queso fresco batido 0 % (250 g) con canela",28,10,0]];
     if(dw===3) return [
-    ["07:15","Desayuno","Café con leche semidesnatada, tortilla de 3 huevos, 40 g de pan integral, 1 vaso de queso fresco batido 0 % (250 g) con canela y 10 g de nueces",58,38,26],
+    ["07:15","Desayuno","Café solo, tortilla de 3 huevos, 40 g de pan integral, 1 vaso de queso fresco batido 0 % (250 g) con canela y 10 g de nueces",58,38,26],
     ["13:30","Pre-gimnasio","1 plátano y café",1,27,0],
     ["15:30","Comida","Filete de ternera o lomo de cerdo (200 g) a la plancha, 75 g de arroz en crudo o 320 g de patata, verduras (200 g), 1 cucharada de AOVE y 1 pieza de fruta",51,88,22],
     ["18:00","Merienda","1 vaso de queso fresco batido 0 % (250 g) con canela y 15 g de nueces",30,11,10],
@@ -1267,7 +1260,7 @@ function dietRows(kind, dw){
     ["21:15","Cena","Tortilla de 4 huevos con champiñones y jamón york extra (80 g), 250 g de patata, verduras (150 g) y 1 cucharada de AOVE",48,52,33],
     ["22:45","Antes de dormir","1 vaso de queso fresco batido 0 % (250 g) con canela",28,10,0]];
     return [
-    ["07:15","Desayuno","Café con leche semidesnatada, tortilla de 3 huevos, 40 g de pan integral, 1 vaso de queso fresco batido 0 % (250 g) con canela y 10 g de nueces",58,38,26],
+    ["07:15","Desayuno","Café solo, tortilla de 3 huevos, 40 g de pan integral, 1 vaso de queso fresco batido 0 % (250 g) con canela y 10 g de nueces",58,38,26],
     ["13:30","Pre-gimnasio","1 plátano y café",1,27,0],
     ["15:30","Comida","Pechuga de pollo a la plancha (250 g) con ajo y pimentón, 75 g de arroz en crudo o 320 g de patata, verduras (200 g), 1 cucharada de AOVE y 1 pieza de fruta",67,88,18],
     ["18:00","Merienda","1 vaso de queso fresco batido 0 % (250 g) con canela y 15 g de nueces",30,11,10],
@@ -1276,37 +1269,37 @@ function dietRows(kind, dw){
     ["22:45","Antes de dormir","1 vaso de queso fresco batido 0 % (250 g) con canela",28,10,0]];
   }
   if(kind==='miercoles') return [
-    ["07:15","Desayuno","Café con leche semidesnatada, tortilla de 4 huevos y 1 vaso de queso fresco batido 0 % (250 g) con canela",59,21,24],
+    ["07:15","Desayuno","Café solo, tortilla de 4 huevos y 1 vaso de queso fresco batido 0 % (250 g) con canela",59,21,24],
     ["13:30","Pre-gimnasio","1 plátano y café",1,27,0],
     ["15:30","Comida","Día de legumbre: 1 plato hondo de alubias (280 g de conserva) con tomate, pimiento y cebolla, 150 g de pollo a la plancha, 1 cucharada de AOVE y 1 pieza de fruta",59,73,16],
-    ["18:30","Merienda","1 vaso de queso fresco batido 0 % (250 g) con canela y 1 pieza de fruta",28,30,1],
+    ["18:00","Merienda","1 vaso de queso fresco batido 0 % (250 g) con canela y 1 pieza de fruta",28,30,1],
     ["21:00","Cena","Salmón a la plancha (180 g), ensalada grande con canónigos, cebolla y tomate, 150 g de patata y 1 cucharada de AOVE",42,36,32],
     ["22:30","Antes de dormir","1 vaso y medio de queso fresco batido 0 % (375 g) con canela",41,15,1]];
   if(kind==='viernes') return [
-    ["07:15","Desayuno","Café con leche semidesnatada, tortilla de 4 huevos con champiñones y 1 vaso de queso fresco batido 0 % (250 g)",60,25,24],
+    ["07:15","Desayuno","Café solo, tortilla de 4 huevos con champiñones y 1 vaso de queso fresco batido 0 % (250 g)",60,25,24],
     ["14:00","Comida","Pescado blanco: merluza a la plancha (240 g), 350 g de patata, verduras (200 g), 1 cucharada de AOVE y 1 pieza de fruta",52,90,14],
     ["17:30","Merienda","1 vaso de queso fresco batido 0 % (250 g) con canela y 15 g de nueces",30,11,10],
     ["21:15","Cena","Pechuga de pollo (220 g) con pisto o verdura cocida (250 g), 200 g de patata y 1,5 cucharadas de AOVE",58,46,21],
     ["22:30","Antes de dormir","1 vaso de queso fresco batido 0 % (250 g) con canela",28,10,0]];
   if(kind==='domingo') return [
-    ["09:00","Desayuno","Café con leche semidesnatada, tortilla de 4 huevos, medio aguacate y 1 vaso de queso fresco batido 0 % (250 g)",61,23,35],
+    ["09:00","Desayuno","Café solo, tortilla de 4 huevos, medio aguacate y 1 vaso de queso fresco batido 0 % (250 g)",61,23,35],
     ["14:00","Comida","Día de moluscos: pulpo a la gallega (300 g) con 150 g de patata, ensalada de canónigos y cebolla, 1,5 cucharadas de AOVE y 1 pieza de fruta",60,59,20],
     ["18:00","Merienda","1 vaso de queso fresco batido 0 % (250 g) con canela y 1 pieza de fruta",28,30,1],
     ["21:15","Cena","Día de verdura: berenjenas rellenas de atún (2 latas al natural) con media bola de mozzarella y 1 cucharada de AOVE",57,16,22],
     ["22:30","Antes de dormir","1 vaso de queso fresco batido 0 % (250 g) con canela",28,10,0]];
   if(kind==='evento') return [
-    ["09:30","Desayuno","Café con leche semidesnatada, tortilla de 4 huevos y 1 vaso de queso fresco batido 0 % (250 g) con canela",59,21,24],
+    ["09:30","Desayuno","Café solo, tortilla de 4 huevos y 1 vaso de queso fresco batido 0 % (250 g) con canela",59,21,24],
     ["14:30","Comida","Carne blanca: pechuga de pollo (250 g) con ensalada grande o verdura cocida (250 g) y 1 cucharada de AOVE. Hoy sin arroz ni patata: el hidrato se reserva para el evento",61,12,17],
     ["18:00","Antes de salir","1 vaso de queso fresco batido 0 % (250 g) o un yogur proteico. No llegues con hambre al evento",28,10,0],
     ["20:30","Evento, o cena normal si no lo hay","Presupuesto de unas 1.650 kcal: cabe una cena de restaurante completa. Proteína y verdura primero, el pan de la mesa fuera, un postre compartido y el número de copas decidido antes de salir",70,160,75]];
   if(kind==='esqui') return [
-    ["07:45","Desayuno","Café con leche, 80 g de pan integral con aceite y jamón serrano, 1 pieza de fruta y 1 vaso de queso fresco batido (250 g)",57,72,21],
+    ["07:45","Desayuno","Café solo, 80 g de pan integral con aceite y jamón serrano, 1 pieza de fruta y 1 vaso de queso fresco batido (250 g)",57,72,21],
     ["11:00","En pistas","1 plátano o 1 barrita, y agua. No lo saltes: las caídas tontas llegan con la glucosa baja",3,52,4],
     ["13:30","Comida en pistas","Plato con proteína (200 g de carne o pescado) y arroz o pasta, o bocadillo de pavo o atún",62,126,22],
     ["17:00","Al bajar de pistas","30-40 g de proteína en la primera hora: batido o queso fresco batido (300 g) con 1 pieza de fruta",34,32,1],
     ["21:00","Cena","Carne o pescado (240 g) con pasta, arroz o patata abundante y verdura",62,84,28]];
   if(kind==='navidad') return [
-    ["08:30","Desayuno","Café con leche semidesnatada, tortilla de 4 huevos, 80 g de pan integral, 1 pieza de fruta y 1 vaso de queso fresco batido (250 g)",68,74,26],
+    ["08:30","Desayuno","Café solo, tortilla de 4 huevos, 80 g de pan integral, 1 pieza de fruta y 1 vaso de queso fresco batido (250 g)",68,74,26],
     ["14:00","Comida","Lo que haya, con cabeza: proteína primero, verdura, y una ración de hidrato del tamaño de tu puño",73,115,35],
     ["18:00","Merienda","1 vaso de queso fresco batido 0 % (250 g) y 1 pieza de fruta",28,30,1],
     ["21:30","Cena","Proteína y verdura. Si hay cena de celebración, esta es la comida que se adapta",53,72,19],
@@ -1335,7 +1328,7 @@ function dietaFase(date){
   return {n:f.n, fase:f.name, note:f.note, verdura, pan:f.n>=3&&verdura, fruta:f.n>=4&&verdura};
 }
 function dietaMenu(date, df, i){
-  const tarde=(i===0||i===1);
+  const tarde=false;   /* desde el 18/12 el cardio de tarde es a las 18:30, justo después de la merienda */
   const cena='21:15';
   const rows=[];
   rows.push(["07:15","Desayuno",
@@ -1387,10 +1380,11 @@ function dietFor(date, W){
   else if(i===4){ kind='viernes'; name='Viernes'; }
   else if(i===6){ kind='domingo'; name='Domingo'; notes.push('El domingo no se compensa el sábado. Nada de ayunar ni de castigarse con cardio: se vuelve al menú y ya está.'); }
   else if(i===2){ kind='miercoles'; name='Miércoles'; }
-  else if(i===3){ kind='miercoles'; name='Jueves'; }
+  else if(i===0){ kind='miercoles'; name='Lunes'; }
   else {
+    /* martes (bici) y jueves (piscina) son los dobles desde el 18/12/2026 */
     if(tr && tr.type==='paron'){ kind='miercoles'; name='Día de gimnasio sin cardio'; }
-    else { kind='doble'; name='Gimnasio y cardio de tarde'; }
+    else { kind='doble'; name=i===1?'Gimnasio y bici de tarde':'Gimnasio y piscina de tarde'; }
   }
 
   const PHN={
@@ -1408,7 +1402,12 @@ function dietFor(date, W){
   };
   if(PHN[ph] && kind!=='esqui' && kind!=='navidad') notes.unshift(PHN[ph]);
 
-  const rows=dietRows(kind, i).slice();
+  let rows=dietRows(kind, i).slice();
+  if(kind==='doble'){
+    /* el cardio de tarde es a las 18:30: la merienda se adelanta y lleva el hidrato que antes iba a las 19:15 */
+    rows=rows.filter(r=>r[1]!=='Antes del cardio').map(r=>r[1]==='Merienda'
+      ? ['17:45','Merienda, antes del cardio',r[2]+' y 1 pieza de fruta o 2 tortitas de arroz',r[3]+2,r[4]+26,r[5]] : r);
+  }
   return {kind, name, rows, notes};
 }
 function dietTotals(rows){
@@ -1741,11 +1740,7 @@ function viewSemana(){
   if(tr) h+='<div class="banner"><b>'+esc(TRIP_TYPES[tr.type].name)+(tr.note?', '+esc(tr.note):'')+'.</b> '+esc(TRIP_TYPES[tr.type].desc)+'</div>';
   if(ui.sel<START) h+='<div class="banner">El plan arranca de cero el viernes 4 de diciembre.</div>';
   if(costilla(ui.sel)) h+='<div class="banner warn"><b>Costilla.</b> Hasta final de mes, fuera remo, ski erg, crol, peso muerto y sentadilla pesada, wall balls y burpees. Sí puedes: bici, caminar, prensa, unilateral de pierna, poleas ligeras y paseo del granjero. La prueba para saber si ya puedes cargar: coge aire a tope, tose y aprieta el abdomen. Si las tres salen sin dolor, adelante.</div>';
-  if(ui.sel>=HYROX_FROM && ui.sel<=HYROX_RACE){
-    const _hl=diffDays(ui.sel,HYROX_RACE);
-    if(_hl>=0) h+='<div class="banner"><b>Hyrox Bilbao en '+_hl+' días.</b> 6 y 7 de febrero, BEC de Barakaldo. Bloque: '+esc(hyroxFor(ui.sel).fase)+'.</div>';
-  }
-  if(mondayOf(ui.sel)===mondayOf(HYROX_FROM)) h+='<div class="banner warn"><b>Esta semana empiezas las clases de Hyrox.</b> Martes y jueves a las 19:00. Ve a la mitad del ritmo de la sala: vienes de tres semanas parado y en plena dieta. Mantienes los cuatro días de fuerza, y en los días de clase el mediodía no es de pierna.</div>';
+  if(mondayOf(ui.sel)==='2026-12-21') h+='<div class="banner warn"><b>Plan rehecho sin Hyrox.</b> Gimnasio de lunes a jueves de 14:20 a 15:10, bici estática el martes y piscina el jueves a las 18:30, paseo al llegar del trabajo el resto de días, Arraiz el sábado y cinta el domingo.</div>';
   if(sinIntensidad()) h+='<div class="banner warn"><b>Todo el cardio está en Zona 2 hasta que te vea tu médico.</b> El reconocimiento del 9 de noviembre encontró un bloqueo incompleto de rama derecha en el ECG y la capacidad vital disminuida en la espirometría, y el informe dice expresamente que acudas a tu médico. Hasta entonces: nada de series, tempo ni ritmos fuertes. Cuando te dé el visto bueno, lo quitas en Ajustes y vuelven las intensidades.</div>';
   const _df=dietaFase(ui.sel);
   if(!_df && ui.sel>=START && ui.sel<DIETA_FROM)
@@ -1757,19 +1752,19 @@ function viewSemana(){
        (_df.pan?', con pan en el desayuno':'')+(_df.fruta?' y 2 piezas de fruta':'')+'.</div>';
   }
   if(!_df && ui.sel>DIETA_TO && mondayOf(ui.sel)===mondayOf(addDays(DIETA_TO,1)) && phaseOf(ui.sel)!=='esqui')
-    h+='<div class="banner warn"><b>Se acabó la dieta y arranca la estructura nueva.</b> Las tardes de lunes y martes dejan de ser un paseo y pasan a cinta y bici estática. Cuatro días de fuerza, dos de cinta, una de bici, una de piscina y el monte del sábado.</div>';
+    h+='<div class="banner warn"><b>Se acabó la dieta del médico.</b> El paseo de las 18:30 sube a 40 minutos. La semana sigue igual: cuatro días de fuerza con acondicionamiento, bici el martes, piscina el jueves, Arraiz el sábado y cinta el domingo.</div>';
   const _ph=phaseOf(ui.sel);
   if(mondayOf(ui.sel)==='2026-11-30') h+='<div class="banner warn"><b>Día cero: arrancas el viernes 4.</b> Costilla curada y la dieta del médico empieza hoy, desde la fase de ataque. Este fin de semana, natación, monte y cinta. El gimnasio vuelve el lunes 7.</div>';
   if(mondayOf(ui.sel)==='2026-12-07') h+='<div class="banner warn"><b>Semana 1 de vuelta.</b> Las cuatro sesiones al 70 % de las cargas de antes y una serie menos. El objetivo es volver a coger el hábito, no recuperar en una semana lo de tres. Las agujetas son normales; el dolor en la costilla no.</div>';
   if(_ph==='bloque2') h+='<div class="banner warn"><b>Bloque específico.</b> Entran los saltos laterales el miércoles: 3 × 6 por lado, aterrizando y estabilizando. Volumen bajo a propósito. Si no aterrizas estable y silencioso, acorta el salto.</div>';
-  if(_ph==='navidad') h+='<div class="banner warn"><b>Semana de Navidad.</b> Con tres semanas perdidas, esta no es de descanso: gimnasio lunes, martes y miércoles, Hyrox el martes, y monte y cinta el fin de semana. El 24 y el 25 son libres. La dieta del médico sigue en pie también esos dos días.</div>';
-  if(_ph==='afinado') h+='<div class="banner warn"><b>Afinado.</b> Mitad de series y nada que deje agujetas. Si llegas a Cervinia con los cuádriceps cargados, has entrenado de más.</div>';
+  if(_ph==='navidad') h+='<div class="banner warn"><b>Semana de Navidad.</b> Primera semana del plan nuevo: gimnasio lunes, martes y miércoles con las sesiones A, B y C, bici el martes a las 18:30, y Arraiz y cinta el fin de semana. El 24 y el 25 son libres. La dieta del médico sigue en pie también esos dos días.</div>';
+  if(_ph==='afinado') h+='<div class="banner warn"><b>Segunda semana del plan nuevo.</b> Cargas al 75-80 %, bici el martes y piscina el jueves. Del 1 al 7, Cervinia: esos días no hay gimnasio.</div>';
   if(_ph==='esqui') h+='<div class="banner"><b>Cervinia.</b> Calienta antes de la primera bajada, come a media mañana y bebe 2-3 litros. La última bajada es la de las lesiones.</div>';
   if(_ph==='vuelta') h+='<div class="banner"><b>Vuelta de Cervinia.</b> La dieta del médico ya ha terminado: desde ahora el menú es el de la app. Esta semana no se entrena fuerza: vienes de seis días de esquí. Caminata el domingo y a partir del lunes empieza el reinicio.</div>';
-  if(_ph==='reinicio' && weekNum(ui.sel)===10) h+='<div class="banner warn"><b>Reinicio, dos semanas.</b> Vuelven las cuatro sesiones, pero con tres series y al 70 %. La carrera pasa de caminar-correr a bloques más largos y la natación arranca otra vez en 1.400 m.</div>';
+  if(_ph==='reinicio' && weekNum(ui.sel)===10) h+='<div class="banner warn"><b>Reinicio, dos semanas.</b> Vuelven las cuatro sesiones, ya con su bloque de motor al final, pero con tres series y al 70 %. La carrera del domingo pasa a bloques más largos y la piscina del jueves arranca otra vez en 1.400 m.</div>';
   if(_ph==='bloque3' && weekNum(ui.sel)===12) h+='<div class="banner warn"><b>Bloque 3 · Fuerza base, ocho semanas.</b> Series de 5 en los tres básicos, con descarga cada cuatro semanas. Sin el esquí delante, el objetivo pasa a ser bajar de peso sin perder fuerza: lo mides por las dominadas lastradas.</div>';
   if(_ph==='semanasanta') h+='<div class="banner warn"><b>Semana Santa.</b> Descarga completa: dos sesiones cortas, actividad libre y calorías a mantenimiento. Una semana así cada tres meses es parte del plan, no una concesión.</div>';
-  if(_ph==='bloque4' && weekNum(ui.sel)===21) h+='<div class="banner warn"><b>Bloque 4 · Volumen, ocho semanas.</b> Series de 8-10, el jueves pasa a circuito y el monte del sábado llega a 90 minutos. Es el bloque en el que deberías cruzar los 100 kg hacia abajo.</div>';
+  if(_ph==='bloque4' && weekNum(ui.sel)===21) h+='<div class="banner warn"><b>Bloque 4 · Volumen, ocho semanas.</b> Series de 8-10, el jueves pasa a circuito de rugby y el monte del sábado gana ritmo. Es el bloque en el que deberías cruzar los 100 kg hacia abajo.</div>';
   if(_ph==='bloque5' && weekNum(ui.sel)===29) h+='<div class="banner warn"><b>Bloque 5 · Verano híbrido, diez semanas.</b> Menos hierro y más aeróbico: el monte llega a 2 h, la carrera a 10 km y la natación a 2.800 m. El gimnasio solo tiene que evitar que pierdas fuerza.</div>';
   if(_ph==='agosto' && weekNum(ui.sel)===39) h+='<div class="banner warn"><b>Agosto.</b> Dos sesiones de cuerpo entero, nadar y bici libre. Mantenimiento en la mesa y la energía para los simulacros del C1.</div>';
   if(isDeload(ui.sel) && _ph!=='semanasanta') h+='<div class="banner warn"><b>Semana de descarga.</b> Mitad de series, cargas al 65 % y nada al fallo. No es una semana perdida: es la que hace que la siguiente suba.</div>';
@@ -1821,25 +1816,25 @@ function viewViajes(){
 
 const PHASES_LIST = [
   ['Parón · costilla','9 nov – 3 dic','2026-11-09','2026-12-03','Golpe en la costilla y dieta sin empezar. No cuenta: el plan arranca de cero el 4 de diciembre.','—'],
-  ['Bloque 1 · Arranque','4 – 13 dic','2026-12-04','2026-12-13','Natación, monte y cinta el primer fin de semana; las cuatro sesiones al 70 % la semana del 7. Arrancan la dieta del médico (día 4) y las clases de Hyrox (día 8).','110 kg'],
-  ['Recaída y reentrada','14 – 20 dic','2026-12-14','2026-12-20','La costilla vuelve a dar guerra el 14 y el 15. Del 16 al 18, pesas al 60 % (C, D y el nuevo E del viernes). Sin Hyrox hasta el 22.','108 kg'],
-  ['Semana de carga','21 – 27 dic','2026-12-21','2026-12-27','Pesas de lunes a miércoles con cargas normales, D corto u opcional el 24 y libre el 25. Hyrox suave el martes. La dieta del médico sigue.','107 kg'],
-  ['Afinado','28 – 31 dic','2026-12-28','2026-12-31','A el lunes (último día duro), B el martes con mitad de series, E el miércoles y D ligero el jueves. La dieta acaba el 31.','106-107 kg'],
-  ['Cervinia','1 – 7 ene','2027-01-01','2027-01-07','Seis días de esquí. Calentar antes de la primera bajada y proteína en la primera hora al bajar.','—'],
-  ['Vuelta y reinicio','8 – 24 ene','2027-01-08','2027-01-24','Vuelven las clases de Hyrox y la natación. Cuatro semanas hasta la carrera: es el bloque específico.','105 kg'],
-  ['Bloque 3 · Fuerza base','25 ene – 21 mar','2027-01-25','2027-03-21','Hyrox hecho. Vuelve la estructura de fondo: fuerza, cinta, bici, piscina y monte. La carrera llega a 25 min continuos.','100,5 kg'],
+  ['Bloque 1 · Arranque','4 – 13 dic','2026-12-04','2026-12-13','Natación, monte y cinta el primer fin de semana; las cuatro sesiones al 70 % la semana del 7. Arranca la dieta del médico (día 4).','—'],
+  ['Recaída y reentrada','14 – 20 dic','2026-12-14','2026-12-20','La costilla vuelve a dar guerra el 14 y el 15. Del 16 al 18, pesas al 60 % (C, D y E). El 18 se quita el Hyrox del plan.','114 kg'],
+  ['Plan nuevo, semana 1','21 – 27 dic','2026-12-21','2026-12-27','Sesiones A, B y C del plan híbrido al 70-75 %, bici el martes 22. El 24 y el 25, libres. La dieta del médico sigue.','113 kg'],
+  ['Plan nuevo, semana 2','28 – 31 dic','2026-12-28','2026-12-31','A, B, C y D al 75-80 %, bici el martes y piscina el jueves.','112 kg'],
+  ['Cervinia','1 – 7 ene','2027-01-01','2027-01-07','Sin gimnasio. Calentar antes de la primera bajada y proteína al bajar.','—'],
+  ['Vuelta y reinicio','8 – 24 ene','2027-01-08','2027-01-24','Vuelven las cuatro sesiones, la bici del martes y la piscina del jueves. Tres series y al 70 % las dos primeras semanas.','111 kg'],
+  ['Bloque 3 · Fuerza base y motor','25 ene – 21 mar','2027-01-25','2027-03-21','Series de 5 en los básicos, potencia al principio y 6-10 min de acondicionamiento al final de cada sesión. La carrera llega a 25 min continuos.','105,5 kg'],
   ['Semana Santa','22 – 28 mar','2027-03-22','2027-03-28','Descarga completa y calorías a mantenimiento. Monte corto, paseo y poco más.','Pesar lo mismo'],
-  ['Bloque 4 · Volumen','29 mar – 23 may','2027-03-29','2027-05-23','Series de 8-10, Hyrox de mantenimiento y monte de 90 min los sábados. La carrera llega a 50 min.','95,5 kg'],
-  ['Semana de la boda','24 – 30 may','2027-05-24','2027-05-30','Gimnasio con mitad de series y nada al fallo. El sábado 29, la boda: sin entreno.','95 kg'],
-  ['Bloque 5 · Verano híbrido','31 may – 1 ago','2027-05-31','2027-08-01','Menos hierro y más aeróbico: 10 km corriendo, 2.800 m nadando y salidas de hasta 2 h al monte.','92 kg'],
+  ['Bloque 4 · Volumen','29 mar – 23 may','2027-03-29','2027-05-23','Series de 8-10, circuito de rugby el jueves y sprints en bici. La carrera llega a 50 min.','100,5 kg'],
+  ['Semana de la boda','24 – 30 may','2027-05-24','2027-05-30','Gimnasio con mitad de series y nada al fallo. El sábado 29, la boda: sin entreno.','100 kg'],
+  ['Bloque 5 · Verano híbrido','31 may – 1 ago','2027-05-31','2027-08-01','Menos hierro y más aeróbico: 10 km corriendo, 2.800 m nadando y salidas de hasta 2 h al monte.','96-97 kg'],
   ['Agosto · Mantener','2 – 30 ago','2027-08-02','2027-08-30','Dos sesiones de cuerpo entero, nadar y bici libre. La carga de estas semanas se la lleva el examen de inglés.','Pesar lo mismo']
 ];
 /* Resumen de cada bloque para la vista de temporada */
 const BLOCK_CARDS = [
-  ['Reinicio · Enero','Semanas 10-11',['Gimnasio: las cuatro sesiones, tres series y al 70 %','Natación: de 1.400 a 1.600 m','Cinta: bloques de 5-6 min con caminata, lunes y domingo','Bici estática: 40 min el martes','Sábado: monte, 60-75 min']],
-  ['Bloque 3 · Fuerza base','Semanas 12-19',['Gimnasio: A fuerza de pierna, B empuje y tracción, C bisagra y unilateral, D prevención','Natación: de 1.600 a 2.100 m, entran las series de 200 y 500','Cinta: el salto a continuo, hasta 25 min el domingo','Bici estática: 45 min el martes','Sábado: monte con desnivel, hasta 90 min','Descargas: semanas 15 y 19']],
-  ['Bloque 4 · Volumen','Semanas 21-28',['Gimnasio: series de 8-10 y el jueves pasa a circuito de densidad','Natación: de 2.000 a 2.400 m','Cinta: de 30 a 50 min el domingo, con cambios de ritmo','Bici estática: 50 min el martes','Sábado: monte, 90 min con desnivel','Descargas: semanas 24 y 28']],
-  ['Bloque 5 · Verano híbrido','Semanas 29-38',['Gimnasio: tres series pesadas, potencia el miércoles y circuito metabólico el jueves','Natación: de 2.400 a 3.000 m, con series continuas largas','Cinta: de 50 min a 10 km el domingo','Bici estática: 55 min el martes','Sábado: monte, hasta 2 h','Descargas: semanas 32 y 36']],
+  ['Reinicio · Enero','Semanas 10-11',['Gimnasio: las cuatro sesiones del bloque 3, tres series y al 70 %','Martes 18:30: bici estática, 40 min','Jueves 18:30: natación, de 1.400 a 1.600 m','Sábado: Arraiz, 90 min','Domingo: cinta, bloques de 5-6 min con caminata']],
+  ['Bloque 3 · Fuerza base y motor','Semanas 12-19',['Gimnasio: A pierna y potencia, B torso y remo, C bisagra y acarreos, D motor y prevención','Cada sesión acaba con 6-10 min de acondicionamiento: bici, remo o trineo','Martes: bici 45 min · Jueves: natación de 1.600 a 2.100 m','Sábado: Arraiz continuo, 90 min','Domingo: el salto a carrera continua, hasta 25 min','Descargas: semanas 15 y 19']],
+  ['Bloque 4 · Volumen','Semanas 21-28',['Gimnasio: series de 8-10, sprints en bici y trineo, y el jueves circuito de rugby','Martes: bici 50 min · Jueves: natación de 2.000 a 2.400 m','Sábado: Arraiz, 90 min más rápido','Domingo: de 30 a 50 min de carrera','Descargas: semanas 24 y 28']],
+  ['Bloque 5 · Verano híbrido','Semanas 29-38',['Gimnasio: tres series pesadas, potencia el miércoles y circuito metabólico el jueves','Martes: bici 55 min · Jueves: natación de 2.400 a 3.000 m','Sábado: monte, hasta 2 h','Domingo: de 50 min a 10 km','Descargas: semanas 32 y 36']],
   ['Agosto · Mantener','Semanas 39-43',['Gimnasio: lunes y miércoles, cuerpo entero y mitad de series','Natación: 1.600-2.100 m, mar abierto si estás fuera','Cinta: 30-50 min libres','Sábado: monte suave o bici, libre']]
 ];
 function viewEsqui(){
@@ -1884,40 +1879,33 @@ function viewEsqui(){
   }
   h+='<p class="hint">Los microciclos son de cuatro semanas: tres de carga y una de descarga. La descarga no se salta; es lo que permite que la carga de la semana siguiente suba otra vez.</p></section>';
 
-  h+='<section class="section"><h3>La semana, a partir del 7 de diciembre</h3>'+
+  h+='<section class="section"><h3>La semana, desde el 21 de diciembre</h3>'+
      '<div class="wlist">'+
-     '<div><span>Lunes</span><span>Fuerza A — pierna</span></div>'+
-     '<div><span>Martes</span><span>Fuerza B — torso · <b>Hyrox 19:00</b></span></div>'+
-     '<div><span>Miércoles</span><span>Fuerza C — bisagra y unilateral</span></div>'+
-     '<div><span>Jueves</span><span>Fuerza D — prevención · <b>Hyrox 19:00</b></span></div>'+
-     '<div><span>Viernes</span><span>Natación · <b>hasta Cervinia, gimnasio E</b></span></div>'+
-     '<div><span>Sábado</span><span>Monte por la mañana</span></div>'+
+     '<div><span>Lunes</span><span>Fuerza A — pierna y potencia + motor en bici · paseo 18:30</span></div>'+
+     '<div><span>Martes</span><span>Fuerza B — torso + remo · <b>bici estática 18:30</b></span></div>'+
+     '<div><span>Miércoles</span><span>Fuerza C — bisagra y acarreos + trineo · paseo 18:30</span></div>'+
+     '<div><span>Jueves</span><span>Fuerza D — motor y prevención · <b>natación 18:30</b></span></div>'+
+     '<div><span>Viernes</span><span>Sin gimnasio: paseo 18:30 y movilidad</span></div>'+
+     '<div><span>Sábado</span><span>Monte, Arraiz, 90 min</span></div>'+
      '<div><span>Domingo</span><span>Cinta, la tirada larga</span></div>'+
      '</div>'+
-     '<p>Cuatro de fuerza, dos clases de Hyrox, una de piscina, el monte del sábado y la tirada larga del domingo: unas 8 horas. Dos dobles a la semana, martes y jueves, y en esos días el mediodía nunca es de pierna. El miércoles y el jueves no llevan cardio a propósito, que es lo que hace que el resto se sostenga.</p>'+
-     '<p class="hint">Si el sábado llueve o no hay plan de monte, se cambia por bici estática en el gimnasio sin tocar nada más.</p></section>';
+     '<p>Cuatro de fuerza de 50 minutos que acaban con 6-10 minutos de acondicionamiento, una de bici, una de piscina, Arraiz y la tirada del domingo: unas 6 horas y media más los paseos. Es la estructura de un delantero en pretemporada: fuerza y potencia primero, motor después, y aeróbico sin impacto por las tardes.</p>'+
+     '<p>Dos dobles, martes y jueves, y en ninguno el mediodía es de pierna pesada. El viernes no se entrena a propósito: llegas al monte con las piernas frescas.</p>'+
+     '<p class="hint">Si el sábado llueve, bici estática en el gimnasio sin tocar nada más. Si un día no llegas a las 18:30, la bici o la piscina se pasan al viernes.</p></section>';
 
-  if(TODAY<=SKI_TO) h+='<section class="section"><h3>Hasta Cervinia: pesas de lunes a viernes</h3>'+
+  if(TODAY<=SKI_TO) h+='<section class="section"><h3>Hasta Cervinia</h3>'+
      '<div class="wlist">'+
-     '<div><span>X 16 · J 17 · V 18</span><span>C, D y E al 60 %. Sin Hyrox</span></div>'+
-     '<div><span>L 21 · M 22 · X 23</span><span>A, B y C con cargas normales · Hyrox suave el 22</span></div>'+
-     '<div><span>J 24 · V 25</span><span>D corto u opcional · libre</span></div>'+
-     '<div><span>L 28 · M 29</span><span>A, último día duro · B con mitad de series y Hyrox suave</span></div>'+
-     '<div><span>X 30 · J 31</span><span>E con 2 vueltas · D ligero</span></div>'+
-     '</div><p>'+esc(COSTILLA_MOD)+'</p>'+
-     '<p class="hint">El gimnasio E es un circuito de pierna para esquí: goblet rápida, saltos laterales, isométrico en pared, zancada caminando y 1 minuto fuerte de bici. Sustituye a la natación del viernes hasta el viaje.</p></section>';
+     '<div><span>L 21 · M 22 · X 23</span><span>A, B y C nuevas al 70-75 % · bici 40 min el martes</span></div>'+
+     '<div><span>J 24 · V 25</span><span>Libres: Nochebuena y Navidad</span></div>'+
+     '<div><span>S 26 · D 27</span><span>Arraiz · cinta</span></div>'+
+     '<div><span>L 28 – J 31</span><span>A, B, C y D al 75-80 % · bici el martes, piscina el jueves</span></div>'+
+     '<div><span>1 – 7 ene</span><span>Cervinia, sin gimnasio</span></div>'+
+     '</div><p class="hint">Desde el 21 la semana ya es la normal: no se prepara el esquí aparte.</p></section>';
 
   h+='<section class="section"><h3>La boda, 29 de mayo</h3>'+
-     '<p><b>Objetivo: 95 kg y la mejor forma de tu vida.</b> La curva llega justa: unos 104 kg en el Hyrox, 100,5 el 21 de marzo, 97 el 2 de mayo y 95 el 29.</p>'+
-     '<p>Desde febrero hace falta bajar unos 0,55 kg por semana. Es asumible si la dieta no se vuelve a caer: las semanas de descarga son de entreno, no de dieta, y el déficit sigue.</p>'+
-     '<p class="hint">La semana de la boda, gimnasio con mitad de series. El sábado no se entrena.</p></section>';
-
-  h+='<section class="section"><h3>Hyrox Bilbao, 6 de febrero</h3>'+
-     '<p>BEC de Barakaldo. Ocho kilómetros partidos en ocho tramos de uno, y entre cada uno una estación: ski erg, empuje de trineo, arrastre de trineo, burpees con salto, remo, paseo del granjero, zancadas con saco y 100 wall balls.</p>'+
-     '<p><b>Vas en relevos, no en solo.</b> De las ocho semanas y media que hay desde la primera clase, casi cuatro las pasas con la dieta del médico y una es Cervinia. En solo llegarías andando buena parte de los 8 km. En relevos haces dos tandas de 1 km más estación, vives el ambiente y sales sabiendo exactamente a qué te enfrentas.</p>'+
-     '<p><b>El solo es para febrero de 2028</b>, con un año de preparación y veinte kilos menos.</p>'+
-     '<p><b>Las clases son martes y jueves a las 19:00</b>, desde el 8 de diciembre. Dos para empezar; en enero, con la dieta acabada, se puede subir a tres y la tercera sustituye la cinta del domingo.</p>'+
-     '<p class="hint">Dos estaciones te van a salir bien desde el primer día: el trineo y el paseo del granjero premian el peso y la fuerza. Donde te penaliza el peso es corriendo, y eso lo arregla la báscula: los nueve o diez kilos que bajas hasta febrero valen dos o tres minutos en la prueba.</p></section>';
+     '<p><b>Objetivo: 100 kg y la mejor forma de tu vida</b> (97-98 si todo sale perfecto). Desde los 115 del 16 de diciembre: 112 al salir a Cervinia, 109,5 a primeros de febrero, 105,5 el 21 de marzo y 100,5 la semana antes.</p>'+
+     '<p>Son unos 0,6-0,7 kg por semana. La curva es de la dieta, no del entrenamiento: lo que hace el gimnasio es que lo que pierdas sea grasa y no músculo. Los 95 kg pasan al verano.</p>'+
+     '<p class="hint">Control a mediados de marzo: por debajo de 105, bien; por encima de 107, se revisa qué falla antes de apretar más. La semana de la boda, gimnasio con mitad de series. El sábado no se entrena.</p></section>';
 
   h+='<section class="section"><h3>Cuándo comprar la bici</h3>'+
      '<p>Tu criterio de esperar a bajar de peso es bueno, y yo le pondría dos condiciones concretas: <b>estar por debajo de 100 kg</b> y <b>aguantar los 55 minutos de bici del martes sin que se te haga eterno</b>. Las dos caen alrededor de abril, que además es cuando el tiempo acompaña.</p>'+
@@ -2041,7 +2029,7 @@ function viewAjustes(){
   }
   h+='<p>Total: '+tot.toFixed(1).replace('.',',')+' h a la semana.</p>';
   if(tot>15) h+='<div class="banner warn" style="margin:8px 0 0">Con 10 sesiones de entreno a la semana y en déficit, más de 15 h de estudio te va a quitar sueño. Y el sueño es lo que hace que pierdas grasa y no músculo.</div>';
-  h+='<p class="hint">Huecos: lunes y jueves a las 18:15 (inglés), martes a las 18:15 (correduría), miércoles a las 18:30 y viernes a las 19:30 (CERA), sábado a las 12:00 y domingo desde las 15:30. En Navidad y en la semana de esquí no se programa estudio.</p></section>';
+  h+='<p class="hint">Huecos: lunes a las 19:20 y jueves a las 20:00 (inglés), martes a las 19:45 (correduría), miércoles a las 19:15 y viernes a las 19:30 (CERA), sábado a las 12:00 y domingo desde las 15:30. En Navidad y en la semana de esquí no se programa estudio.</p></section>';
   h+='<section class="section"><h3>Intensidad</h3>'+
      '<label class="field" style="cursor:pointer"><span>Mi médico me ha dado el visto bueno</span>'+
      '<input type="checkbox" id="alta-int" data-setting="altaIntensidad"'+(s.altaIntensidad?' checked':'')+'></label>'+
